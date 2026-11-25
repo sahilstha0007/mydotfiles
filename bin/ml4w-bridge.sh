@@ -121,10 +121,10 @@ case "${1:-}" in
     address=$(hyprctl clients -j | jq -r --argjson p "$pid" '.[] | select(.pid == $p) | .address' | head -n1)
     active_pid=$(hyprctl activewindow -j | jq -r '.pid // 0')
     if [ "$active_pid" = "$pid" ] && [ -n "$address" ]; then
-      hyprctl dispatch "hl.dsp.window.move({ workspace = \"special:scratchpad\", silent = true, window = \"address:$address\" })" >/dev/null 2>&1 || true
+      hyprctl dispatch "hl.dsp.window.move({ workspace = \"special:scratchpad\", follow = false, window = \"address:$address\" })" >/dev/null 2>&1 || true
     elif [ -n "$address" ]; then
       ws=$(hyprctl activeworkspace -j | jq -r '.id // 1')
-      hyprctl dispatch "hl.dsp.window.move({ workspace = \"$ws\", silent = true, window = \"address:$address\" })" >/dev/null 2>&1 || true
+      hyprctl dispatch "hl.dsp.window.move({ workspace = \"$ws\", follow = false, window = \"address:$address\" })" >/dev/null 2>&1 || true
       hyprctl dispatch "hl.dsp.focus({ workspace = \"$ws\" })" >/dev/null 2>&1 || true
     fi
     ;;
