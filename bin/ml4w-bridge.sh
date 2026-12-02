@@ -9,6 +9,59 @@ cfg_get() {
   noctalia msg config-get "$1" | tr -d "'\" "
 }
 
+special_state_file() {
+  printf '%s/hypr-noctalia/special-visibility.json\n' "${XDG_STATE_HOME:-$HOME/.local/state}"
+}
+
+bar_autohide_mode() {
+  local auto smart
+  auto=$(cfg_get bar.main.auto_hide)
+  smart=$(cfg_get bar.main.smart_auto_hide)
+  if [ "$auto" = true ]; then
+    printf 'on\n'
+  elif [ "$smart" = true ]; then
+    printf 'smart\n'
+  else
+    printf 'off\n'
+  fi
+}
+
+dock_autohide_mode() {
+  local enabled auto smart
+  enabled=$(cfg_get dock.enabled)
+  if [ "$enabled" != true ]; then
+    printf 'disabled\n'
+    return 0
+  fi
+  auto=$(cfg_get dock.auto_hide)
+  smart=$(cfg_get dock.smart_auto_hide)
+  if [ "$auto" = true ]; then
+    printf 'on\n'
+  elif [ "$smart" = true ]; then
+    printf 'smart\n'
+  else
+    printf 'off\n'
+  fi
+}
+
+set_dock_autohide_mode() {
+  case "${1:-smart}" in
+    smart)
+      # Enable smart_auto_hide before disabling auto_hide so dock never flashes unhidden.
+      noctalia msg config-set dock.smart_auto_hide true >/dev/null 2>&1 || true
+      noctalia msg config-set dock.auto_hide false >/dev/null 2>&1 || true
+      ;;
+    on)
+      noctalia msg config-set dock.auto_hide true >/dev/null 2>&1 || true
+      noctalia msg config-set dock.smart_auto_hide false >/dev/null 2>&1 || true
+      ;;
+    off)
+      noctalia msg config-set dock.smart_auto_hide false >/dev/null 2>&1 || true
+      noctalia msg config-set dock.auto_hide false >/dev/null 2>&1 || true
+      ;;
+  esac
+}
+
 get_opt() {
   hyprctl getoption "$1" -j | jq -r 'if .bool != null then (.bool|tostring) elif .int != null then (.int|tostring) elif .float != null then (.float|tostring) elif .css != null then (.css|split(" ")[0]) else "unknown" end'
 }
@@ -38,22 +91,47 @@ case "${1:-}" in
     noctalia msg panel-open control-center calendar >/dev/null
     ;;
   special-workspace)
-    state="${XDG_STATE_HOME:-$HOME/.local/state}/hypr-noctalia/special-visibility.json"
+    pgrep -x noctalia >/dev/null 2>&1 || exit 0
+    state=$(special_state_file)
+    mkdir -p "$(dirname "$state")"
+    lock="${XDG_RUNTIME_DIR:-/tmp}/ml4w-special-visibility.lock"
+    exec 9>"$lock"
+    flock -w 2 9 || exit 0
     if [ "${2:-0}" = 1 ]; then
       [ -s "$state" ] && exit 0
-      bar=$(noctalia msg status | jq -r .barVisible)
-      dock=$(cfg_get dock.enabled)
-      mkdir -p "$(dirname "$state")"
-      printf '{"in_special":true,"bar_visible":%s,"dock_enabled":%s}\n' "$bar" "$dock" > "$state.tmp"
+      bar_mode=$(bar_autohide_mode)
+      dock_mode=$(dock_autohide_mode)
+      if [ "$bar_mode" = on ] && { [ "$dock_mode" = on ] || [ "$dock_mode" = disabled ]; }; then
+        exit 0
+      fi
+      jq -cn --arg bar_mode "$bar_mode" --arg dock_mode "$dock_mode" \
+        '{in_special: true, bar_mode: $bar_mode, dock_mode: $dock_mode}' > "$state.tmp"
       mv "$state.tmp" "$state"
-      noctalia msg bar-hide >/dev/null
-      noctalia msg dock-hide >/dev/null
+      if [ "$bar_mode" != on ]; then
+        noctalia msg bar-auto-hide-set on >/dev/null 2>&1 || true
+      fi
+      if [ "$dock_mode" = smart ] || [ "$dock_mode" = off ]; then
+        set_dock_autohide_mode on
+      fi
     else
       [ -s "$state" ] || exit 0
-      bar=$(jq -r .bar_visible "$state")
-      dock=$(jq -r .dock_enabled "$state")
-      if [ "$bar" = true ]; then noctalia msg bar-show >/dev/null; else noctalia msg bar-hide >/dev/null; fi
-      if [ "$dock" = true ]; then noctalia msg dock-show >/dev/null; else noctalia msg dock-hide >/dev/null; fi
+      bar_mode=$(jq -r '.bar_mode // empty' "$state" 2>/dev/null || true)
+      dock_mode=$(jq -r '.dock_mode // empty' "$state" 2>/dev/null || true)
+      if [ -z "$bar_mode" ]; then
+        bar_mode=$(bar_autohide_mode)
+        if [ "$(jq -r '.dock_enabled // false' "$state" 2>/dev/null || true)" = true ] && [ "$(cfg_get dock.enabled)" != true ]; then
+          noctalia msg dock-show >/dev/null 2>&1 || true
+        fi
+        dock_mode=""
+      fi
+      cur_bar_mode=$(bar_autohide_mode)
+      if { [ "$bar_mode" = smart ] || [ "$bar_mode" = off ]; } && [ "$cur_bar_mode" = "$bar_mode" ]; then
+        noctalia msg bar-auto-hide-set "$bar_mode" >/dev/null 2>&1 || true
+      fi
+      cur_dock_mode=$(dock_autohide_mode)
+      if { [ "$dock_mode" = smart ] || [ "$dock_mode" = off ]; } && [ "$cur_dock_mode" = on ]; then
+        set_dock_autohide_mode "$dock_mode"
+      fi
       rm -f "$state"
     fi
     ;;
@@ -131,9 +209,12 @@ case "${1:-}" in
     noctalia msg desktop-widgets-toggle-edit >/dev/null
     ;;
   bar-reload)
+    state=$(special_state_file)
     visible=$(noctalia msg status | jq -r '.barVisible // false')
     noctalia msg config-reload >/dev/null
-    if [ "$visible" = false ]; then
+    if [ -s "$state" ] && [ "$(jq -r '.bar_mode // empty' "$state" 2>/dev/null || true)" != on ]; then
+      noctalia msg bar-auto-hide-set on >/dev/null 2>&1 || true
+    elif [ "$visible" = false ]; then
       noctalia msg bar-hide >/dev/null
     else
       noctalia msg bar-show >/dev/null
@@ -174,8 +255,7 @@ case "${1:-}" in
     else
       smart=true; auto=false; state=smart
     fi
-    noctalia msg config-set dock.smart_auto_hide "$smart" >/dev/null
-    noctalia msg config-set dock.auto_hide "$auto" >/dev/null
+    set_dock_autohide_mode "$state"
     if [ "$smart" = false ] && [ "$auto" = false ]; then
       noctalia msg config-set dock.reserve_space true >/dev/null
     else
