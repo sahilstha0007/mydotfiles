@@ -4,7 +4,7 @@ set -Eeuo pipefail
 
 PICKER_PID=""
 SLURP_TIMEOUT=10
-DEPS=(grim slurp magick tesseract wl-copy timeout hyprpicker rofi)
+DEPS=(grim slurp magick tesseract wl-copy timeout hyprpicker)
 
 die() { echo "Error: $*" >&2; exit 1; }
 safe_kill() { [[ -n "${1:-}" ]] && kill "$1" 2>/dev/null || true; }
@@ -18,7 +18,13 @@ done
 OCR_LANGUAGE_LIST="$(pacman -Qq 2>/dev/null | grep -iE 'tesseract-(ocr|data|langpack)*-' | awk -F '-' '{print $NF}' | grep -v '^osd$' || true)"
 OCR_LANGUAGE="${OCR_LANGUAGE:-}"
 if [[ "$(printf '%s\n' "$OCR_LANGUAGE_LIST" | grep -c .)" -gt 1 ]]; then
-  OCR_LANGUAGE=$(printf '%s\n' "$OCR_LANGUAGE_LIST" | rofi -dmenu -p "Select the OCR language")
+  if command -v noctalia >/dev/null 2>&1; then
+    OCR_LANGUAGE=$(printf '%s\n' "$OCR_LANGUAGE_LIST" | noctalia dmenu -p "Select the OCR language")
+  elif command -v rofi >/dev/null 2>&1; then
+    OCR_LANGUAGE=$(printf '%s\n' "$OCR_LANGUAGE_LIST" | rofi -dmenu -p "Select the OCR language")
+  else
+    die "Missing dmenu provider (noctalia or rofi)"
+  fi
   sleep 0.5 || true
 fi
 [[ -z "$OCR_LANGUAGE" ]] && OCR_LANGUAGE="eng"

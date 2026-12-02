@@ -1,39 +1,40 @@
 [theme]
 source = "builtin"
-custom_palette = "Peach"
+builtin = "Catppuccin"
 mode = "dark"
-shell_mode = "dark"
+pure_black_dark = true
+shell_mode = "follow"
 
 [shell]
-settings_window_translucent = true
+settings_window_translucent = false
 corner_radius_scale = 1.35
 offline_mode = false
 shared_gl_context = true
-font_family = "Fira Sans"
-popup_shadows = true
+font_family = "Inter"
+popup_shadows = false
 
 [shell.animation]
-speed = 1.6
-enabled = true
+speed = 1.0
+enabled = false
 
 [shell.shadow]
-alpha = 0.38
+alpha = 0.0
 
 [shell.panel]
 control_center_position = "center"
 control_center_placement = "floating"
 list_item_background = true
-border_color = "#7aa2f7aa"
+border_color = "#89b4faaa"
 border_width = 1.5
-transparency_mode = "glass"
+transparency_mode = "solid"
 
 [backdrop]
-enabled = true
-blur_intensity = 0.55
+enabled = false
+blur_intensity = 0.0
 tint_intensity = 0.15
 
 [lockscreen]
-blur_intensity = 0.35
+blur_intensity = 0.0
 transition = []
 
 [bar.main]
@@ -44,18 +45,18 @@ radius_bottom_left = 16
 radius_top_right = 16
 radius_top_left = 16
 hover_highlight = true
-show_on_workspace_switch = true
+show_on_workspace_switch = false
 auto_hide_reserve_space = true
-capsule_opacity = 0.78
+capsule_opacity = 1.0
 font_weight = 600
-contact_shadow = true
+contact_shadow = false
 border_width = 1.0
-background_opacity = 0.42
-compositor_blur = true
-shadow = true
+background_opacity = 1.0
+compositor_blur = false
+shadow = false
 smart_auto_hide = true
 auto_hide = false
-reserve_space = true
+reserve_space = false
 capsule = true
 thickness = 32
 padding = 12
@@ -71,7 +72,7 @@ margin_edge = 6
 concave_edge_corners = true
 start = ["group:g0", "workspaces", "active_window"]
 center = ["clock"]
-end = ["media", "wallpaper", "clipboard", "screenshot", "group:g1", "group:g3"]
+end = ["media", "wallpaper", "clipboard", "screenshot", "group:g1", "group:g3", "taskbar"]
 
 [[bar.main.capsule_group]]
 id = "g1"
@@ -89,7 +90,7 @@ widget_spacing = 8
 
 [[bar.main.capsule_group]]
 id = "g0"
-members = ["arch", "launcher", "cat", "pomo"]
+members = ["arch", "launcher", "pomo", "keybinds"]
 fill = "surface_container_high"
 foreground = "primary"
 padding = 5.0
@@ -123,8 +124,9 @@ scroll_up = "workspace-switch prev"
 scroll_down = "workspace-switch next"
 
 [osd.kinds]
-media = false
-media_volume = false
+lock_keys = false
+media = true
+media_volume = true
 
 [system.monitor]
 enabled = true
@@ -176,7 +178,7 @@ current_workspace_only = false
 directory = "/home/sahil/Pictures/screenshots"
 
 [control_center]
-hidden_tabs = ["weather", "calendar", "screen-time"]
+hidden_tabs = []
 
 [control_center.media]
 show_visualizer = false
@@ -200,11 +202,11 @@ type = "notification"
 type = "power_profile"
 
 [wallpaper.automation]
-enabled = false
+enabled = true
 
 [plugins]
 auto_update = "none"
-enabled = ["noctalia/notes", "cleboost/ssh-launcher", "cleboost/zed-provider", "nightwatch75/file-search", "noctalia/bongocat", "thepunkoff/pomodoro"]
+enabled = ["noctalia/notes", "cleboost/ssh-launcher", "cleboost/zed-provider", "nightwatch75/file-search", "thepunkoff/pomodoro", "dunarand/tmux-provider", "nightwatch75/claude-cockpit", "kenn/keybind-cheatsheet", "yuuto/calculator", "omerfuyar/process-manager"]
 
 [plugin_settings."noctalia/notes"]
 notes_dir = "/home/sahil/Documents/noctalia-notes"
@@ -223,6 +225,12 @@ new_window = false
 search_folder = "/home/sahil"
 exclude_dirs = ".git, node_modules, .cache, .venv"
 space_enabled = false
+
+[plugin_settings."kenn/keybind-cheatsheet"]
+compositor = "hyprland"
+hyprland_parser = "conf"
+hyprland_lua_config = "/home/sahil/.config/hypr-noctalia/hyprland.conf"
+hyprland_config = "/home/sahil/.config/noctalia/keybinds-hyprland.conf"
 
 [widget.active_window]
 display = "icon_and_text"
@@ -292,16 +300,16 @@ left = "panel-toggle launcher"
 [notification]
 max_visible = 4
 width = 380
-background_opacity = 0.88
+background_opacity = 1.0
 
 [osd]
 position = "top_right"
-background_opacity = 0.88
+background_opacity = 1.0
 hide_delay_ms = 2000
 
 [dock]
 position = "bottom"
-pinned = ["kitty", "brave-browser", "org.gnome.Nautilus", "firefox"]
+pinned = ["kitty", "brave-browser", "org.gnome.Nautilus", "zen"]
 reserve_space = false
 auto_hide = false
 smart_auto_hide = true
@@ -313,8 +321,8 @@ icon_size = 44
 margin_edge = 8
 radius = 20
 border_width = 1.5
-background_opacity = 0.72
-compositor_blur = true
+background_opacity = 1.0
+compositor_blur = false
 
 [widget.workspaces]
 change_color_on_hover = true
@@ -330,17 +338,16 @@ show_icons = false
 show_labels = false
 style = "focus_hint"
 type = "workspaces"
-[widget.cat]
-type = "noctalia/bongocat:cat"
-audio_spectrum = true
-tappy_mode = true
-input_devices = []
 
 [widget.pomo]
 type = "thepunkoff/pomodoro:widget"
 widget-glyph-main = "brain"
 widget-glyph-work = "brain"
 widget-glyph-break = "coffee"
+
+[widget.keybinds]
+type = "kenn/keybind-cheatsheet:keybinds"
+glyph = "keyboard"
 
 [plugin_settings."thepunkoff/pomodoro"]
 work-duration = 25

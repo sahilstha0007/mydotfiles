@@ -35,7 +35,6 @@ case "${1:-}" in
     fi
     ;;
   calendar)
-    noctalia msg config-set control_center.hidden_tabs "['weather', 'screen-time']" >/dev/null
     noctalia msg panel-open control-center calendar >/dev/null
     ;;
   special-workspace)
@@ -198,7 +197,7 @@ case "${1:-}" in
   gamemode)
     statefile="${XDG_STATE_HOME:-$HOME/.local/state}/ml4w-bridge-gamemode"
     if [ -f "$statefile" ]; then
-      anim=true; blur=true; shadow=true; round=14; gin=8; gout=16; aop=1; iop=1; fop=1; border=2
+      anim=true; blur=false; shadow=false; round=14; gin=8; gout=16; aop=1; iop=1; fop=1; border=2
       while read -r opt val; do
         case "$opt" in
           animations:enabled) anim=$val ;;

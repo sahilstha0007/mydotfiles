@@ -14,7 +14,11 @@ restore_brightness() {
 
 choice="${1:-}"
 if [ -z "$choice" ]; then
-  choice=$(printf 'Night light\nBlue-light filter\nGrayscale\nDim\nReset all\n' | rofi -dmenu -p 'Eye care')
+  if command -v noctalia >/dev/null 2>&1; then
+    choice=$(printf 'Night light\nBlue-light filter\nGrayscale\nDim\nReset all\n' | noctalia dmenu -p 'Eye care')
+  else
+    choice=$(printf 'Night light\nBlue-light filter\nGrayscale\nDim\nReset all\n' | rofi -dmenu -p 'Eye care')
+  fi
 fi
 
 case "$choice" in

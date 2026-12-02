@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+notify() {
+  if command -v noctalia >/dev/null 2>&1; then
+    noctalia msg notification-show "Dual Boot" "$1" >/dev/null 2>&1 || true
+  fi
+}
+
+read -r -d '' cmd <<'EOF' || true
+set -euo pipefail
+entry=$(awk -F"['\"]" '/^menuentry / && /Windows/ {print $2; exit}' /boot/grub/grub.cfg)
+if [ -z "$entry" ]; then
+  echo "No Windows entry found in /boot/grub/grub.cfg" >&2
+  exit 1
+fi
+grub-reboot "$entry"
+systemctl reboot
+EOF
+
+if [ "${EUID:-$(id -u)}" -eq 0 ]; then
+  bash -c "$cmd"
+elif [ -t 0 ] && command -v sudo >/dev/null 2>&1; then
+  sudo bash -c "$cmd" || { notify "Cancelled or failed to reboot to Windows"; exit 1; }
+else
+  pkexec bash -c "$cmd" || { notify "Cancelled or failed to reboot to Windows"; exit 1; }
+fi
