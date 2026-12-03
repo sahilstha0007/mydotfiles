@@ -33,7 +33,7 @@ A modular, self-contained developer stack designed primarily for **Arch Linux / 
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/sahiltuchheshrestha/mydotfiles.git ~/mydotfiles
+git clone https://github.com/sahilstha0007/mydotfiles.git ~/mydotfiles
 cd ~/mydotfiles
 
 # 2. Run installer (safely links configs into ~/.config, ~/.local/bin, and ~/)
@@ -189,8 +189,8 @@ Validate the whole thing with `devcheck` or `install.sh --doctor`.
 | Kitty | Keys | `ctrl+l` | kitten pass_keys.py right ctrl+l | `Kitty\|ctrl+l` |
 | Kitty | Keys | `ctrl+shift+left` | neighboring_window left | `Kitty\|ctrl+shift+left` |
 | Kitty | Keys | `ctrl+shift+right` | neighboring_window right | `Kitty\|ctrl+shift+right` |
-| Kitty | Keys | `ctrl+shift+up` | neighboring_window up | `Kitty\|ctrl+shift+up` |
-| Kitty | Keys | `ctrl+shift+down` | neighboring_window down | `Kitty\|ctrl+shift+down` |
+| Kitty | Keys | `ctrl+shift+up` | neighboring_window top | `Kitty\|ctrl+shift+up` |
+| Kitty | Keys | `ctrl+shift+down` | neighboring_window bottom | `Kitty\|ctrl+shift+down` |
 | Kitty | Keys | `ctrl+shift+alt+left` | move_window left | `Kitty\|ctrl+shift+alt+left` |
 | Kitty | Keys | `ctrl+shift+alt+right` | move_window right | `Kitty\|ctrl+shift+alt+right` |
 | Kitty | Keys | `ctrl+shift+alt+up` | move_window up | `Kitty\|ctrl+shift+alt+up` |
