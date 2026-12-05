@@ -150,7 +150,7 @@ try:
         'fallback': branch[else_at:],
     }
     expected = {
-        'kitty':    ('$HOME/.config/ohmyposh/zen-apple-glass.toml', '$HOME/.cache/zsh-cache/omp-apple-glass.zsh'),
+        'kitty':    ('$HOME/.config/ohmyposh/zen.toml',             '$HOME/.cache/zsh-cache/omp-apple-glass.zsh'),
         'wezterm':  ('$HOME/.config/ohmyposh/zen.toml',             '$HOME/.cache/zsh-cache/omp-zen.zsh'),
         'fallback': ('$HOME/.config/ohmyposh/zen.toml',             '$HOME/.cache/zsh-cache/omp-fallback.zsh'),
     }

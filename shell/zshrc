@@ -209,7 +209,7 @@ _omp_init_cached() {
 
 if [[ "$_is_kitty" -eq 1 ]]; then
   # --- KITTY DEV PROFILE (Apple Dark Glass) ---
-  _omp_init_cached "$HOME/.config/ohmyposh/zen-apple-glass.toml" "$HOME/.cache/zsh-cache/omp-apple-glass.zsh"
+  _omp_init_cached "$HOME/.config/ohmyposh/zen.toml" "$HOME/.cache/zsh-cache/omp-apple-glass.zsh"
 
   export BAT_THEME="ansi"
   export FZF_DEFAULT_OPTS="--height=45% --layout=reverse --border=rounded --info=inline \

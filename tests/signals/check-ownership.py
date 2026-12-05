@@ -50,7 +50,7 @@ def collect_omp_emitters(cfg_root: pathlib.Path) -> tuple[dict[str, set[str]], l
     errors: list[str] = []
     per_file: dict[str, set[str]] = {}
     omp_dir = cfg_root / "ohmyposh"
-    paths = [omp_dir / "zen.toml", omp_dir / "zen-apple-glass.toml"]
+    paths = [omp_dir / "zen.toml"]
 
     for p in paths:
         if not p.is_file():
