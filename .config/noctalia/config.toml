@@ -11,14 +11,14 @@ corner_radius_scale = 1.35
 offline_mode = false
 shared_gl_context = true
 font_family = "Inter"
-popup_shadows = false
+popup_shadows = true
 
 [shell.animation]
 speed = 1.0
 enabled = false
 
 [shell.shadow]
-alpha = 0.0
+alpha = 0.25
 
 [shell.panel]
 control_center_position = "center"
@@ -26,7 +26,7 @@ control_center_placement = "floating"
 list_item_background = true
 border_color = "#89b4faaa"
 border_width = 1.5
-transparency_mode = "solid"
+transparency_mode = "soft"
 
 [backdrop]
 enabled = false
@@ -47,13 +47,13 @@ radius_top_left = 16
 hover_highlight = true
 show_on_workspace_switch = false
 auto_hide_reserve_space = true
-capsule_opacity = 1.0
+capsule_opacity = 0.88
 font_weight = 600
-contact_shadow = false
+contact_shadow = true
 border_width = 1.0
-background_opacity = 1.0
-compositor_blur = false
-shadow = false
+background_opacity = 0.75
+compositor_blur = true
+shadow = true
 smart_auto_hide = true
 auto_hide = false
 reserve_space = false
@@ -314,8 +314,8 @@ icon_size = 44
 margin_edge = 8
 radius = 20
 border_width = 1.5
-background_opacity = 1.0
-compositor_blur = false
+background_opacity = 0.8
+compositor_blur = true
 
 [widget.workspaces]
 change_color_on_hover = true
