@@ -311,6 +311,22 @@ else
   _omp_init_cached "$HOME/.config/ohmyposh/zen.toml" "$HOME/.cache/zsh-cache/omp-fallback.zsh"
 fi
 
+# Ctrl+L / `clear`: wipe scrollback too (ESC[3J), not just the visible
+# screen — otherwise previous output reappears when scrolling up in
+# kitty/wezterm (their terminfo clear strings have no 3J).
+clear() {
+  case " $* " in
+    *" -x "*) command clear "$@" ;;
+    *) printf '\033[2J\033[3J\033[H' ;;
+  esac
+}
+clear-scrollback() {
+  printf '\033[2J\033[3J\033[H'
+  zle reset-prompt
+}
+zle -N clear-scrollback
+bindkey '^L' clear-scrollback
+
 unset -f _zsh_cached_init _omp_init_cached
 
 # First-prompt one-shot init for interactive-only plugins. OMP prompt, zoxide
