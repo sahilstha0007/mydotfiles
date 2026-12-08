@@ -72,7 +72,7 @@ margin_edge = 6
 concave_edge_corners = true
 start = ["group:g0", "workspaces", "active_window"]
 center = ["clock"]
-end = ["media", "weather", "wallpaper", "clipboard", "screenshot", "group:g1", "group:g3", "taskbar"]
+end = ["media", "wallpaper", "clipboard", "screenshot", "group:g1", "group:g3", "taskbar"]
 
 [[bar.main.capsule_group]]
 id = "g1"
@@ -363,3 +363,6 @@ hide_when_idle = true
 hide_when_no_media = true
 art_size = 18
 album_art_only = true
+
+[weather]
+enabled = false

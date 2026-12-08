@@ -1,7 +1,7 @@
 # Desktop widgets — crispy set added 2026-12-08 (clock / weather / fancy visualizer).
 # Declarative split config (Noctalia deep-merges ~/.config/noctalia/*.toml).
 # Widget order is authoritative in ~/.local/state/noctalia/settings.toml
-# [desktop_widgets].widget_order = ["clock_main", "weather_main", "fancy_audio_main"].
+# [desktop_widgets].widget_order = ["clock_main", "fancy_audio_main"].
 
 [desktop_widgets]
 enabled = true
@@ -19,23 +19,6 @@ flip_y = false
 
 [desktop_widgets.widget.clock_main.settings]
 format = "{:%H:%M:%S}"
-
-[desktop_widgets.widget.weather_main]
-type = "weather"
-output = "eDP-1"
-cx = 300.0
-cy = 285.0
-box_width = 0.0
-box_height = 0.0
-rotation = 0.0
-flip_x = false
-flip_y = false
-
-[desktop_widgets.widget.weather_main.settings]
-color = "on_surface"
-shadow = true
-show_forecast = false
-forecast_days = 3
 
 [desktop_widgets.widget.fancy_audio_main]
 type = "fancy_audio_visualizer"
