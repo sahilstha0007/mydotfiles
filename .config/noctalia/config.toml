@@ -328,7 +328,7 @@ empty_color = "outline_variant"
 occupied_color = "secondary"
 focused_color = "primary"
 show_icons = false
-show_labels = false
+show_labels = true
 style = "focus_hint"
 type = "workspaces"
 
