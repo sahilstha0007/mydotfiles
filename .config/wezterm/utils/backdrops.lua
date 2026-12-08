@@ -92,9 +92,9 @@ local function display_path(img)
    return img
 end
 
--- Last wallpaper sync-wallpaper.sh applied (written before each palette
--- regeneration). Lets a config reload restore the current backdrop instead
--- of reshuffling to a random one — required for live palette reloads.
+-- Last chosen wallpaper (written by _remember() whenever the backdrop
+-- changes). Lets a config reload restore the current backdrop instead
+-- of reshuffling to a random one.
 ---@return string|nil absolute path of the cached wallpaper
 local function cached_wallpaper()
    local f = io.open(WALLPAPER_CACHE, 'r')
@@ -524,33 +524,9 @@ function BackDrops:choices()
    return choices
 end
 
----Sync the current background to the rest of the environment
----(matugen -> tmux tokens -> zsh-highlight -> herdr -> opencode); the script
----debounces repeats. It does NOT touch hyprpaper or any desktop wallpaper.
-function BackDrops:sync()
-   local img = self.images[self.current_idx]
-   if img ~= nil then
-      local args = {
-         wezterm.home_dir .. '/.config/wezterm/utils/sync-wallpaper.sh',
-         img,
-      }
-      -- Fire-and-forget: the keypress handler returns the moment the script
-      -- is spawned (script itself is instant for repeats, and does the
-      -- matugen + reload cascade in its own serialized run). Falls back to
-      -- the synchronous spawn where background spawns aren't allowed yet
-      -- (e.g. while the config file is being evaluated at startup/reload).
-      local ok = pcall(wezterm.background_child_process, args)
-      if not ok then
-         wezterm.run_child_process(args)
-      end
-   end
-   return self
-end
-
----Select the cached (last-synced) background if it still exists in the
----images dir, otherwise a random one. Deterministic across config reloads:
----sync-wallpaper.sh touches wezterm.lua to reload the palette live, and this
----keeps that reload from reshuffling the user's chosen wallpaper.
+---Select the cached (last-chosen, via _remember) background if it still
+---exists in the images dir, otherwise a random one. Persisting the choice
+---keeps config reloads from reshuffling the user's chosen wallpaper.
 ---Pass in `Window` object to override the current window options
 ---@param window Window? WezTerm `Window` see: https://wezfurlong.org/wezterm/config/lua/window/index.html
 function BackDrops:from_cache_or_random(window)
@@ -584,10 +560,9 @@ function BackDrops:from_cache_or_random(window)
    if window ~= nil then
       self:_set_opt(window, self:_gen_opts())
    end
-   -- No theme sync here: spawning processes while the config file is being
-   -- evaluated is unreliable. events/gui-startup.lua runs the palette
-   -- cascade after the first window exists if the shown wallpaper has not
-   -- been synced yet, so text colors always follow the displayed image.
+   -- No theme sync here: the palette is a static committed table (v10,
+   -- no wallpaper cascade), and spawning processes while the config file
+   -- is being evaluated is unreliable anyway.
    return self
 end
 
@@ -601,7 +576,7 @@ function BackDrops:random(window)
    if window ~= nil then
       self:_set_opt(window, self:_gen_opts())
    end
-   return self:sync()
+   return self
 end
 
 ---Cycle the loaded `files` and select the next background
@@ -614,7 +589,7 @@ function BackDrops:cycle_forward(window)
       self.current_idx = self.current_idx + 1
    end
    self:_set_opt(window, self:_gen_opts())
-   return self:sync()
+   return self
 end
 
 ---Cycle the loaded `files` and select the previous background
@@ -627,7 +602,7 @@ function BackDrops:cycle_back(window)
       self.current_idx = self.current_idx - 1
    end
    self:_set_opt(window, self:_gen_opts())
-   return self:sync()
+   return self
 end
 
 ---Is `idx` a valid 1-based image index? Shared by set_img and preview_jump so
@@ -650,13 +625,13 @@ function BackDrops:set_img(window, idx)
 
    self.current_idx = idx
    self:_set_opt(window, self:_gen_opts())
-   return self:sync()
+   return self
 end
 
 ---Preview helpers for the wallpaper picker (Alt+p). They change ONLY the
----backdrop on screen — no cache write, no matugen, no config reload — so
----browsing is instant and free. The two exits are `commit` (keep + theme)
----and `preview_jump` back to the original index (cancel).
+---backdrop on screen — no cache write, no config reload — so browsing is
+---instant and free. The two exits are `commit` (keep) and `preview_jump`
+---back to the original index (cancel).
 ---@param window Window
 ---@param dir integer -1 previous, 0 random, 1 next
 function BackDrops:preview_step(window, dir)
@@ -673,7 +648,7 @@ function BackDrops:preview_step(window, dir)
    return self
 end
 
----Jump to a specific image in preview mode (no cache/theme side effects)
+---Jump to a specific image in preview mode (no cache side effects)
 ---@param window Window
 ---@param idx number 1-based image index
 function BackDrops:preview_jump(window, idx)
@@ -684,15 +659,14 @@ function BackDrops:preview_jump(window, idx)
    return self
 end
 
----Commit the previewed wallpaper: remember it as the chosen one and run the
----theme cascade (matugen -> tmux tokens -> reload) in the background.
+---Commit the previewed wallpaper: remember it as the chosen one.
 ---@param window Window
 function BackDrops:commit(window)
    self:_remember()
    if window ~= nil then
       self:_set_opt(window, self:_gen_opts())
    end
-   return self:sync()
+   return self
 end
 
 ---Toggle the focus mode

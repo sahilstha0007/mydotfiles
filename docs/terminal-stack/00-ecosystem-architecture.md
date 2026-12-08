@@ -26,7 +26,7 @@ This documentation suite establishes the authoritative, verified engineering spe
 The stack consists of five tightly orchestrated execution layers:
 1. **Compositor & Display Server:** Hyprland Wayland compositor (`hyprland.lua`, `custom.lua`).
 2. **Terminal Emulators (Dual-Engine):**
-   - **Kitty (0.50.0):** Primary daily driver (`SUPER+RETURN`), Apple Dark Glass palette (`themes/apple-glass.conf`), IPC socket control, custom Python tab bar HUD (`tab_bar.py`).
+   - **Kitty (0.51.1):** Primary daily driver (`SUPER+RETURN`), Apple Dark Glass palette (`themes/apple-glass.conf`), IPC socket control, custom Python tab bar HUD (`tab_bar.py`).
    - **WezTerm:** GPU dev workstation (`SUPER+SHIFT+RETURN`), WebGPU backend, static committed palette, modal key tables.
 3. **Terminal Multiplexer:** Tmux (3.8 persistent user daemon via systemd), `C-a` prefix, floating popup tooling hubs, OSC52 clipboard bridge.
 4. **Editor:** Neovim (0.12.6), native `vim.loader` bytecode cache, modular plugin architecture (`opts_extend`), single-picker Snacks architecture, zero-latency window navigation.
@@ -42,7 +42,7 @@ The stack consists of five tightly orchestrated execution layers:
                         | (SUPER+RETURN)                                      | (SUPER+SHIFT+RETURN)
                         v                                                     v
 +-----------------------------------------------+     +-----------------------------------------------+
-|             KITTY TERMINAL (0.50.0)           |     |                    WEZTERM                    |
+|             KITTY TERMINAL (0.51.1)           |     |                    WEZTERM                    |
 |  * Profile: Dev Daily Driver (Apple Glass)    |     |  * Profile: Workstation (Static Apple Glass) |
 |  * Rendering: OpenGL / 60Hz VSync             |     |  * Rendering: WebGPU LowPower (Rust engine)   |
 |  * IPC: Unix Domain Sockets (@kitty-{pid})    |     |  * Input: Leader Key (Ctrl+Alt+Space)         |
