@@ -251,8 +251,17 @@ def run_state_checks(state: str, st_repo: pathlib.Path, st_home: pathlib.Path, s
         for name, _, _, _ in heavy_specs:
             out[name] = futs[name].result()
 
-    # Assert temp directory remained strictly invariant across non-cache gates (including populated_tmp decoys)
+    # Assert temp directory remained strictly invariant across non-cache gates (including populated_tmp decoys).
+    # Async installers spawned by gates (mason/pip under nvim) create temp download
+    # dirs in $TMPDIR that they unlink on completion; compare only the settled
+    # tree so in-flight downloads are not misreported as leaks.
     post_tmp = snapshot_tree_rel(st_tmp)
+    for _ in range(40):
+        time.sleep(0.25)
+        cur_tmp = snapshot_tree_rel(st_tmp)
+        if cur_tmp == post_tmp:
+            break
+        post_tmp = cur_tmp
     leaked = sorted(post_tmp - pre_tmp)
     missing = sorted(pre_tmp - post_tmp)
     if leaked or missing:
