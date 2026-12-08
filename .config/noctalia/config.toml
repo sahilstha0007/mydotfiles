@@ -72,7 +72,7 @@ margin_edge = 6
 concave_edge_corners = true
 start = ["group:g0", "workspaces", "active_window"]
 center = ["clock"]
-end = ["media", "wallpaper", "clipboard", "screenshot", "group:g1", "group:g3", "taskbar"]
+end = ["media", "weather", "wallpaper", "clipboard", "screenshot", "group:g1", "group:g3", "taskbar"]
 
 [[bar.main.capsule_group]]
 id = "g1"
@@ -174,7 +174,7 @@ directory = "/home/sahil/Pictures/screenshots"
 hidden_tabs = []
 
 [control_center.media]
-show_visualizer = false
+show_visualizer = true
 
 [[control_center.shortcuts]]
 type = "wifi"
