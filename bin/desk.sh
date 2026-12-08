@@ -2,7 +2,7 @@
 set -euo pipefail
 
 notify() {
-  noctalia msg notification-show "ML4W bridge" "$1" >/dev/null 2>&1 || true
+  noctalia msg notification-show "Desktop" "$1" >/dev/null 2>&1 || true
 }
 
 cfg_get() {
@@ -114,7 +114,7 @@ case "${1:-}" in
     pgrep -x noctalia >/dev/null 2>&1 || exit 0
     state=$(special_state_file)
     mkdir -p "$(dirname "$state")"
-    lock="${XDG_RUNTIME_DIR:-/tmp}/ml4w-special-visibility.lock"
+    lock="${XDG_RUNTIME_DIR:-/tmp}/desk-special-visibility.lock"
     exec 9>"$lock"
     flock -w 2 9 || exit 0
     if [ "${2:-0}" = 1 ]; then
@@ -290,7 +290,7 @@ case "${1:-}" in
     fi
     ;;
   gamemode)
-    statefile="${XDG_STATE_HOME:-$HOME/.local/state}/ml4w-bridge-gamemode"
+    statefile="${XDG_STATE_HOME:-$HOME/.local/state}/desk-gamemode"
     if [ -f "$statefile" ]; then
       anim=true; blur=false; shadow=false; round=14; gin=8; gout=16; aop=1; iop=1; fop=1; border=2
       while read -r opt val; do
