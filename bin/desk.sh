@@ -319,6 +319,12 @@ case "${1:-}" in
       notify "Game mode on"
     fi
     ;;
+  layout-toggle)
+    cur=$(hyprctl getoption general:layout 2>/dev/null | awk '/^str:/{print $2}')
+    if [ "$cur" = "master" ]; then next=dwindle; else next=master; fi
+    hyprctl eval "hl.config({ general = { layout = \"$next\" } })" >/dev/null
+    notify "Layout: $next"
+    ;;
   palette)
     selection=$(printf '%s\n' Ayu Catppuccin Dracula Eldritch Gruvbox Kanagawa Noctalia Nord 'Rosé Pine' Tokyo-Night | noctalia dmenu -p "Palette" || true)
     if [ -n "$selection" ]; then
