@@ -571,6 +571,9 @@ end
 ---@param window Window? WezTerm `Window` see: https://wezfurlong.org/wezterm/config/lua/window/index.html
 function BackDrops:random(window)
    self:rescan()
+   if #self.images == 0 then
+      return self
+   end
    self.current_idx = math.random(#self.images)
 
    if window ~= nil then
@@ -583,6 +586,9 @@ end
 ---@param window Window WezTerm `Window` see: https://wezfurlong.org/wezterm/config/lua/window/index.html
 function BackDrops:cycle_forward(window)
    self:rescan()
+   if #self.images == 0 then
+      return self
+   end
    if self.current_idx == #self.images then
       self.current_idx = 1
    else
@@ -596,6 +602,9 @@ end
 ---@param window Window WezTerm `Window` see: https://wezfurlong.org/wezterm/config/lua/window/index.html
 function BackDrops:cycle_back(window)
    self:rescan()
+   if #self.images == 0 then
+      return self
+   end
    if self.current_idx == 1 then
       self.current_idx = #self.images
    else

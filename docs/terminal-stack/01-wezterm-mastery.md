@@ -51,7 +51,7 @@ WezTerm serves as the dedicated GPU development workstation terminal in this sta
 |                v                                                                                      |
 |  [Compositor Alpha & Backdrops Subsystem]                                                             |
 |       * Baseline Opacity: window_background_opacity = backdrops.opacity (cached at ~/.cache/...)      |
-|       * Backdrop Image Engine: Pictures/wallpaper/ scanner + Matugen wallpaper color extraction       |
+|       * Backdrop Image Engine: Pictures/wallpaper/ scanner (static Apple Glass palette)               |
 |       * Frosted Overlay Wash: Adjustable wash alpha via SUPER+o control panel                         |
 +-------------------------------------------------------------------------------------------------------+
 ```
@@ -151,7 +151,7 @@ Status metrics in WezTerm are governed by a strict single-writer contract implem
    - **Remote Host Pill:** Reads OSC 1337 terminal sequence data (`pane:get_osc_data().Hostname`). If the pane is connected across SSH to an external host, a bright alarm pill highlights the remote machine identity. It renders nothing when running locally.
 2. **Persistent System Status (`events/right-status.lua`):**
    - Formatted into structured `FormatItem` token lists using `utils/cells.lua`.
-   - All colors derive dynamically from `utils/tokens.lua` and the Matugen wallpaper extraction palette.
+   - All colors come from `utils/tokens.lua`, resolving the static Apple Glass palette in `colors/custom.lua`.
    - Contrast is strictly enforced: `MIN_CONTRAST = 4.5` (WCAG AA). If a derived foreground token fails relative luminance against the background, it is mathematically shifted along its luminance curve until legibility is guaranteed.
 
 ---
@@ -192,20 +192,19 @@ Named workspaces isolate distinct development efforts. Each workspace maintains 
 
 ## 5. Exhaustive Keymap Encyclopedia
 
-Every keybinding verified directly from the running runtime (`wezterm show-keys`) and `~/.config/wezterm/config/bindings.lua`.
+Keybindings mirror `~/.config/wezterm/config/bindings.lua` as of the last edit; `wezterm show-keys` is the source of truth if they diverge.
 
 ### Group A: Root & Direct Keybindings
 
 | Key Combination | Action Description | Underlying Action / Target |
 |---|---|---|
 | `Alt + Enter` | Toggle active pane zoom | `TogglePaneZoomState` |
-| `Alt + Ctrl + Enter` | Reset backdrop wash / opacity | `backdrops:cycle_wash_down` |
-| `Alt + +` / `Alt + =` | Increase backdrop image index | `backdrops:cycle_forward` |
-| `Alt + -` / `Alt + _` | Decrease backdrop image index | `backdrops:cycle_back` |
+| `Alt + Ctrl + Enter` | Toggle window maximize | `window:maximize()` |
+| `Alt + +` / `Alt + =` | Resize window wider | `resize_window(+50)` |
+| `Alt + -` / `Alt + _` | Resize window narrower | `resize_window(-50)` |
 | `Alt + .` / `Alt + >` | Step to next wallpaper | `backdrops:cycle_forward` |
 | `Alt + ,` / `Alt + <` | Step to previous wallpaper | `backdrops:cycle_back` |
-| `Alt + /` | Step to random wallpaper | `backdrops:cycle_random` |
-| `Alt + Ctrl + /` | Cycle background image mode | `backdrops:cycle_back` |
+| `Alt + /` | Step to random wallpaper | `backdrops:random` |
 | `Alt + 0` | Interactively rename current tab title | `EmitEvent("tabs.manual-update-tab-title")` |
 | `Alt + Ctrl + 0` | Reset active tab title to default | `EmitEvent("tabs.reset-tab-title")` |
 | `Alt + Ctrl + 9` | Toggle top tab bar visibility | `EmitEvent("tabs.toggle-tab-bar")` |
@@ -217,7 +216,6 @@ Every keybinding verified directly from the running runtime (`wezterm show-keys`
 | `Alt + ] ` / `Ctrl + Shift + ]` | Activate next tab | `ActivateTabRelative(1)` |
 | `Alt + Ctrl + [` | Move current tab left | `MoveTabRelative(-1)` |
 | `Alt + Ctrl + ]` | Move current tab right | `MoveTabRelative(1)` |
-| `Alt + 1` .. `Alt + 9` | Activate tab by index (1 through 9) | `ActivateTab(0 .. 8)` |
 | `Alt + f` | Incremental scrollback search | `Search(CaseInSensitiveString(""))` |
 | `Alt + o` | Open Backdrops Interactive Control Panel | `ActivateKeyTable("backdrops_panel")` |
 | `Alt + p` | Open Fullscreen Wallpaper Live Picker | `ActivateKeyTable("wallpaper_picker")` |
@@ -295,7 +293,7 @@ Every keybinding verified directly from the running runtime (`wezterm show-keys`
 | `h` / `LeftArrow` / `,` | Step to previous wallpaper in sequence |
 | `l` / `RightArrow` / `.` | Step to next wallpaper in sequence |
 | `r` / `/` | Jump to random wallpaper |
-| `Enter` | Commit current wallpaper & trigger dynamic theme cascade |
+| `Enter` | Commit current wallpaper |
 | `Escape` / `q` | Cancel picker and revert to previous wallpaper |
 
 ### Group G: Modal Key Table — `backdrops_panel` (`Alt + o`)

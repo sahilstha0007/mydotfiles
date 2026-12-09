@@ -21,7 +21,10 @@ end)
 return {
    -- behaviours
    automatically_reload_config = true,
-   exit_behavior = 'CloseOnCleanExit', -- if the shell program exited with a successful status
+   -- Close even when the shell exits non-zero: `exit` inherits the last
+   -- command's status, so one failed command used to strand the window on
+   -- a "didn't exit cleanly" hold screen.
+   exit_behavior = 'Close',
    exit_behavior_messaging = 'Verbose',
    status_update_interval = 5000,
    audible_bell = 'Disabled',

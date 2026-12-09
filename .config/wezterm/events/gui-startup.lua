@@ -7,8 +7,8 @@ M.setup = function()
    wezterm.on('gui-startup', function(cmd)
       local _, _, window = mux.spawn_window(cmd or {})
       window:gui_window():maximize()
-      -- Wallpaper image cache warming and the post-start palette cascade were
-      -- removed with dynamic wallpaper theming. Nothing to sync on startup.
+      -- Solid background on startup (deliberate): the backdrop keys remain
+      -- available on demand, but launch never paints a wallpaper by itself.
    end)
 end
 

@@ -96,8 +96,8 @@ end
 ---Disk free on the HOME partition, as "12G"/"850M", or nil when above the
 ---threshold. Cached for 60s to avoid forking df on every update-status.
 ---
----@type {value: string|'', age: number}
-local disk_cache = { value = '', age = 0 }
+---@type {value: string|'', gb: number, age: number}
+local disk_cache = { value = '', gb = 0, age = 0 }
 
 ---@param threshold_gb number
 ---@return string?
@@ -109,13 +109,16 @@ local function disk_free_badge(threshold_gb)
       if disk_cache.value == '' then
          return nil
       end
-      local gb = tonumber(disk_cache.value:match('^(%d+)')) or 0
-      return gb < threshold_gb and disk_cache.value or nil
+      -- Compare the cached NUMBER, not the display string: parsing
+      -- "850MB" with ^(%d+) gave 850 and compared it as 850 GB, so a
+      -- critically full disk hid its own warning for the cache window.
+      return disk_cache.gb < threshold_gb and disk_cache.value or nil
    end
 
    local home = os.getenv('HOME')
    if not home then
       disk_cache.value = ''
+      disk_cache.gb = 0
       disk_cache.age = now
       return nil
    end
@@ -123,6 +126,7 @@ local function disk_free_badge(threshold_gb)
    local f = io.popen('df -k "' .. home .. '" 2>/dev/null | tail -1')
    if not f then
       disk_cache.value = ''
+      disk_cache.gb = 0
       disk_cache.age = now
       return nil
    end
@@ -150,6 +154,7 @@ local function disk_free_badge(threshold_gb)
    end
    if not available_kb then
       disk_cache.value = ''
+      disk_cache.gb = 0
       disk_cache.age = now
       return nil
    end
@@ -159,11 +164,13 @@ local function disk_free_badge(threshold_gb)
       local value = gb >= 1 and string.format('%dGB', math.floor(gb))
          or string.format('%dMB', math.floor(gb * 1024))
       disk_cache.value = value
+      disk_cache.gb = gb
       disk_cache.age = now
       return value
    end
 
    disk_cache.value = ''
+   disk_cache.gb = 0
    disk_cache.age = now
    return nil
 end

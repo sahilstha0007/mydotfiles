@@ -5,6 +5,12 @@ local hyprland = require('utils.hyprland')
 local workspaces = require('utils.workspaces')
 local act = wezterm.action
 
+-- Point the backdrop controller at the real wallpaper dir. The picker and
+-- cycle keys re-glob at press time (rescan), so no scan is needed at load.
+-- Without this it scanned the nonexistent config_dir/backdrops and every
+-- wallpaper key either no-opped or crashed on an empty image list.
+backdrops:set_images_dir(wezterm.home_dir .. '/Pictures/wallpaper')
+
 local mod = {}
 
 if platform.is_mac then
@@ -273,6 +279,19 @@ local keys = {
    { key = '[',          mods = mod.SUPER_REV, action = act.MoveTabRelative(-1) },
    { key = ']',          mods = mod.SUPER_REV, action = act.MoveTabRelative(1) },
 
+   -- kitty-compat: the tab chords kitty has and wezterm doesn't (kitty is the
+   -- primary terminal, so wezterm adopts its spelling, not the reverse).
+   -- Ctrl+Shift+[ / ] above already match kitty. Digits use the CTRL|SHIFT
+   -- form because kitty keyboard protocol is on globally (general.lua), so a
+   -- shifted digit arrives as key '1' with SHIFT, not as '!'.
+   { key = '1',          mods = 'CTRL|SHIFT',  action = act.ActivateTab(0) },
+   { key = '2',          mods = 'CTRL|SHIFT',  action = act.ActivateTab(1) },
+   { key = '3',          mods = 'CTRL|SHIFT',  action = act.ActivateTab(2) },
+   { key = '4',          mods = 'CTRL|SHIFT',  action = act.ActivateTab(3) },
+   { key = '5',          mods = 'CTRL|SHIFT',  action = act.ActivateTab(4) },
+   { key = ',',          mods = 'CTRL|SHIFT',  action = act.MoveTabRelative(-1) },
+   { key = '.',          mods = 'CTRL|SHIFT',  action = act.MoveTabRelative(1) },
+
    -- tab: title
    { key = '0',          mods = mod.SUPER,     action = act.EmitEvent('tabs.manual-update-tab-title') },
    { key = '0',          mods = mod.SUPER_REV, action = act.EmitEvent('tabs.reset-tab-title') },
@@ -468,7 +487,9 @@ local keys = {
       key = 'p',
       mods = mod.SUPER,
       action = wezterm.action_callback(function(window, pane)
+         backdrops:rescan()
          if #backdrops.images == 0 then
+            window:toast_notification('Wallpaper picker', 'No images in ' .. backdrops.images_dir, 2000)
             return
          end
          wallpaper_picker_original = backdrops.current_idx
@@ -642,7 +663,12 @@ local mouse_bindings = {
 
 ---@type Config
 return {
-   disable_default_key_bindings = true,
+   -- Keep WezTerm's stock keys active: the custom set below only ADDS to them
+   -- (user keys win on an exact collision), so familiar defaults like
+   -- Ctrl+1..9 tab jumps, Ctrl+Shift+R reload and Ctrl+Shift+F search still
+   -- work. The Alt-as-SUPER alias above is unaffected: it only shapes mod.*
+   -- for the custom bindings.
+   disable_default_key_bindings = false,
    -- disable_default_mouse_bindings = true,
    leader = { key = 'Space', mods = mod.SUPER_REV },
    keys = keys,

@@ -117,23 +117,23 @@ M.cyan = ensure_contrast(colors.ansi[7], glass_refs, extreme)
 
 -- Inactive pill: mocha surface1 vs latte surface1. Hover pill stays in the
 -- same dark/light surface polarity so tab labels never flip polarity on hover.
-M.surface = M.light and '#bcc0cc' or '#45475A'
-M.surface_hover = M.light and '#a6b0d8' or '#52566c'
+M.surface = M.light and '#bcc0cc' or '#3a3a3c'
+M.surface_hover = M.light and '#a6b0d8' or '#48484a'
 -- Text drawn ON a surface / hover / accent pill, derived via contrast_fg().
 M.on_surface = contrast_fg(M.light and '#1C1B19' or colors.foreground, M.surface)
 M.on_surface_hover = contrast_fg(M.light and '#1C1B19' or colors.foreground, M.surface_hover)
-M.on_accent = contrast_fg(M.light and colors.background or '#11111B', M.accent)
+M.on_accent = contrast_fg(M.light and colors.background or '#1c1c1e', M.accent)
 
 -- Status dot / unseen indicator (orange) and progress colors. Dark values
 -- match the previous chrome; light values are their readable latte relatives.
-M.unseen = M.light and '#b35a00' or '#FFA066'
+M.unseen = M.light and '#b35a00' or '#ff9f0a'
 -- Muted separator/label color: the wallpaper's outline token, carried on the
 -- resolved scheme's `split` slot (verified live = mat.outline), guarded to
 -- 4.5:1 across glass composites so separators and muted labels stay legible.
 M.muted = ensure_contrast(colors.split, glass_refs, extreme)
-M.progress_ok = M.light and '#40a02b' or '#9df296'
-M.progress_error = M.light and '#d20f39' or '#fa3970'
-M.progress_indeterminate = M.light and '#c2544a' or '#f5e0dc'
+M.progress_ok = M.light and '#40a02b' or '#7dce8b'
+M.progress_error = M.light and '#d20f39' or '#ff6b6b'
+M.progress_indeterminate = M.light and '#c2544a' or '#a1a1a6'
 
 -- Translucent semicircle/separator pill — matches tab_bar.background so pill
 -- caps blend cleanly in both light and dark modes instead of drawing dark boxes.
@@ -146,7 +146,7 @@ M.glass = colors.tab_bar and colors.tab_bar.background or 'rgba(0, 0, 0, 0.4)'
 -- hardcoded #fab387 scored 9.72:1 on the dark label and is kept for dark mode.
 -- Light mode darkens the fill (#f9b17a -> still 7.9:1) rather than lightening
 -- the label, so the pill reads on a light wallpaper without going muddy.
-M.pill = M.light and '#f9b17a' or '#fab387'
-M.pill_fg = '#1C1B19' -- dark label on both: 9.72:1 dark, 7.9:1 light
+M.pill = M.light and '#f9b17a' or '#ff9f0a'
+M.pill_fg = '#1c1c1e' -- dark label on both: 9.72:1 dark, 7.9:1 light
 
 return M

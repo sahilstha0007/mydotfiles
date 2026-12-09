@@ -41,19 +41,26 @@ function M.info()
       return '', ''
    end
 
-   local charge = ''
-   local icon = ''
-
+   -- Report the WORST battery, not the last one: a loop that simply
+   -- overwrote charge/icon let a healthy second battery hide a nearly-empty
+   -- first one. Min is the alarming value; the icon follows its state.
+   local soc = 2.0
+   local state = 'Discharging'
    for _, b in ipairs(batteries) do
-      local soc = b.state_of_charge or 0
-      local idx = umath.clamp(umath.round(soc * 10), 1, 10)
-      charge = string.format('%.0f%%', soc * 100)
-
-      if b.state == 'Charging' then
-         icon = charging_icons[idx]
-      else
-         icon = discharging_icons[idx]
+      local s = b.state_of_charge or 0
+      if s < soc then
+         soc = s
+         state = b.state
       end
+   end
+
+   local idx = umath.clamp(umath.round(soc * 10), 1, 10)
+   local charge = string.format('%.0f%%', soc * 100)
+   local icon
+   if state == 'Charging' then
+      icon = charging_icons[idx]
+   else
+      icon = discharging_icons[idx]
    end
 
    return charge, icon .. ' '
