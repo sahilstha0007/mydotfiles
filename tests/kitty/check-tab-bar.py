@@ -76,6 +76,7 @@ def _install_kitty_stubs_if_needed() -> None:
 
     fast_data_types.Screen = Screen
     fast_data_types.get_options = get_options
+    fast_data_types.add_timer = lambda *a, **kw: None
 
     @dataclass
     class TabBarData:
@@ -495,6 +496,76 @@ class KittyTabBarTests(unittest.TestCase):
                     timeout=1.0,
                 )
 
+    def test_tick_marks_tab_bar_dirty_and_rearms(self) -> None:
+        dirty = []
+        timers = []
+        tm = types.SimpleNamespace(mark_tab_bar_dirty=lambda: dirty.append(1))
+        boss = types.SimpleNamespace(active_tab_manager=tm)
+        with mock.patch.object(tab_bar, "get_boss", return_value=boss), \
+                mock.patch.object(
+                    tab_bar, "add_timer",
+                    side_effect=lambda cb, iv, rp: timers.append((cb, iv, rp))):
+            tab_bar._tick(None)
+        self.assertEqual(dirty, [1])
+        self.assertEqual(timers, [(tab_bar._tick, tab_bar._TAB_BAR_TICK, False)])
+
+    def test_tick_without_boss_still_rearms(self) -> None:
+        timers = []
+        with mock.patch.object(tab_bar, "get_boss", return_value=None), \
+                mock.patch.object(
+                    tab_bar, "add_timer",
+                    side_effect=lambda cb, iv, rp: timers.append((cb, iv, rp))):
+            tab_bar._tick(None)
+        self.assertEqual(timers, [(tab_bar._tick, tab_bar._TAB_BAR_TICK, False)])
+
+    def test_attention_cue_priority_and_values(self) -> None:
+        tab = TabBarData(title='t', is_active=False, needs_attention=True)
+        cue, fg = tab_bar._attention_cue(tab, 0x2C2C2E)
+        self.assertEqual(cue, '!')
+        self.assertIsNotNone(fg)
+        tab = types.SimpleNamespace(has_activity_since_last_focus=True, total_progress=50)
+        self.assertEqual(tab_bar._attention_cue(tab, 0x2C2C2E)[0], '•')
+        tab = types.SimpleNamespace(total_progress=50)
+        self.assertEqual(tab_bar._attention_cue(tab, 0x2C2C2E)[0], '50%')
+        tab = types.SimpleNamespace()
+        self.assertEqual(tab_bar._attention_cue(tab, 0x2C2C2E), ('', None))
+
+    def test_draw_tab_pill_body_is_fixed_width(self) -> None:
+        class _Cur:
+            x = 0
+            bg = 0
+            fg = 0
+
+        class _Screen:
+            columns = 160
+
+            def __init__(self):
+                self.cursor = _Cur()
+
+            def draw(self, text):
+                self.cursor.x += tab_bar.wcswidth(text)
+
+        class _DD:
+            default_bg = 0x192330
+            max_tab_title_length = 24
+
+            def tab_fg(self, tab):
+                return 0xCDCECF
+
+            def tab_bg(self, tab):
+                return 0x212E3F
+
+        class _ED:
+            for_layout = False
+
+        widths = []
+        for title in ('a', 'a-very-long-command-title-that-would-stretch'):
+            s = _Screen()
+            tab_bar.draw_tab(_DD(), s, TabBarData(title=title, is_active=False), 0, 400, 1, False, _ED())
+            widths.append(s.cursor.x)
+        self.assertEqual(widths[0], widths[1])
+        self.assertLessEqual(widths[0], 24 + 8)
+
     def test_battery_empty_cached_within_ttl_and_scans_bat_glob(self) -> None:
         clock = _FakeClock(400.0)
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -734,8 +805,11 @@ class KittyTabBarTests(unittest.TestCase):
         self.assertNotIn("read-clipboard", conf)
         nav = [l for l in conf.splitlines() if l.startswith(("map ctrl+h ", "map ctrl+j ", "map ctrl+k ", "map ctrl+l "))]
         self.assertTrue(nav and all("pass_keys.py" in l for l in nav), nav)
-        self.assertIn('tab_title_template "{title}"', conf)
-        self.assertIn("▸ {title}", conf)
+        # The title templates were removed: tab_bar.py draws titles itself and
+        # never calls apply_title_template, so asserting on them enshrined
+        # settings that could never take effect.
+        self.assertNotIn("tab_title_template", conf)
+        self.assertIn("tab_bar_style custom", conf)
         self.assertNotIn("[:22]", conf)
         self.assertNotIn("title.split()", conf)
 

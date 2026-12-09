@@ -18,7 +18,7 @@ import subprocess
 import threading
 import time
 import unicodedata
-from kitty.fast_data_types import Screen, get_options
+from kitty.fast_data_types import Screen, add_timer, get_options
 from kitty.tab_bar import (
     DrawData,
     ExtraData,
@@ -179,6 +179,25 @@ def get_battery() -> tuple[str, int | None]:
 
 def get_clock() -> str:
     return datetime.datetime.now().strftime("󰥔 %H:%M")
+
+
+# Kitty repaints the tab bar only on activity, so on an idle terminal the
+# clock/battery/git pills would freeze at their last-drawn value. A periodic
+# one-shot timer, re-armed from its own callback, marks the bar dirty so the
+# draw function reruns with fresh cache reads. Timers fire on kitty's main
+# loop, same thread as the renderer, so no locking is needed.
+_TAB_BAR_TICK = 5.0
+_tick_armed = False
+
+
+def _tick(timer_id: int | None = None) -> None:
+    try:
+        boss = get_boss()
+        tm = getattr(boss, "active_tab_manager", None) if boss else None
+        if tm is not None:
+            tm.mark_tab_bar_dirty()
+    finally:
+        add_timer(_tick, _TAB_BAR_TICK, False)
 
 
 def get_active_cwd() -> str:
@@ -906,6 +925,18 @@ def format_tab_title(tab: TabBarData, max_cols: int) -> str:
     return _truncate_right(f"{prefix}{raw}{suffix}", max_cols)
 
 
+def _attention_cue(tab: TabBarData, bg_raw: int) -> tuple[str, int | None]:
+    """Bell/activity/progress marker for a tab, contrast-repaired on its pill."""
+    if getattr(tab, 'needs_attention', False):
+        return '!', _ensure_contrast_rgb(0xFF6B6B, bg_raw)
+    if getattr(tab, 'has_activity_since_last_focus', False):
+        return '•', _ensure_contrast_rgb(0xF2D97A, bg_raw)
+    progress = getattr(tab, 'total_progress', 0) or 0
+    if progress > 0:
+        return f'{progress}%', _ensure_contrast_rgb(0x2DD4BF, bg_raw)
+    return '', None
+
+
 def draw_tab(
     draw_data: DrawData,
     screen: Screen,
@@ -916,8 +947,21 @@ def draw_tab(
     is_last: bool,
     extra_data: ExtraData,
 ) -> int:
-    tab_bg = as_rgb(color_as_int(draw_data.tab_bg(tab)))
-    tab_fg = as_rgb(color_as_int(draw_data.tab_fg(tab)))
+    # Arm the refresh timer only inside a real GUI: add_timer needs the running
+    # event loop, and headless contexts (kitty +runpy, test harnesses) have no
+    # tab manager, where the C call is not just useless but unsafe.
+    global _tick_armed
+    if not _tick_armed and getattr(get_boss(), "active_tab_manager", None) is not None:
+        _tick_armed = True
+        add_timer(_tick, _TAB_BAR_TICK, False)
+
+    # WCAG-repair the pill text against its own background: the theme's
+    # white-on-accent active tab is only 1.86:1, and this renderer is the
+    # only place every tab's fg/bg pair passes through.
+    tab_bg_raw = color_as_int(draw_data.tab_bg(tab)) & 0xFFFFFF
+    tab_fg_raw = color_as_int(draw_data.tab_fg(tab)) & 0xFFFFFF
+    tab_bg = as_rgb(tab_bg_raw)
+    tab_fg = as_rgb(_ensure_contrast_rgb(tab_fg_raw, tab_bg_raw))
     default_bg = as_rgb(color_as_int(draw_data.default_bg))
 
     # 1. Left rounded pill cap
@@ -932,9 +976,23 @@ def draw_tab(
     badge = f" {index} {icon} "
     screen.draw(badge)
 
-    badge_width = _text_display_width(badge) if wcswidth(badge) <= 0 else wcswidth(badge)
-    effective_title_len = max(1, max_title_length - badge_width - 2) if max_title_length > badge_width + 2 else max_title_length
-    screen.draw(format_tab_title(tab, min(effective_title_len, 22) if max_title_length <= 0 else effective_title_len))
+    badge_width = wcswidth(badge)
+    cue, cue_fg = _attention_cue(tab, tab_bg_raw)
+    cue_width = _text_display_width(cue)
+    # Fixed pill body: `tab_title_max_length` is the body width in cells
+    # (badge + title + attention cue), so a long command title cannot stretch
+    # a pill across the bar and short titles are padded to match. The layout
+    # budget stays the hard ceiling when many tabs share the bar.
+    cap = getattr(draw_data, 'max_tab_title_length', 0) or 0
+    body = cap if cap > 0 else max_title_length
+    if max_title_length > 0:
+        body = min(body, max_title_length)
+    title_budget = max(3, body - badge_width - cue_width)
+    title = format_tab_title(tab, title_budget)
+    screen.draw(title + ' ' * max(0, title_budget - _text_display_width(title)))
+    if cue:
+        screen.cursor.fg = as_rgb(cue_fg)
+        screen.draw(cue)
     screen.draw(" ")
 
     # 3. Right rounded pill cap
