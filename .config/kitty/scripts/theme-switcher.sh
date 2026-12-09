@@ -16,13 +16,23 @@ list_themes() {
   ls "$kitty_themes"/*.conf 2>/dev/null | sed 's|.*/||; s|\.conf$||'
 }
 
+# Write paths back $HOME-relative (kitty) / tilde (tmux) so the dotfiles stay
+# portable: the original include lines used $HOME and ~, and a switcher run
+# must not quietly bake this machine's absolute path into the repo.
+_home_rel() {
+  case "$1" in
+    "$HOME"/*) printf '%s%s' "$2" "${1#"$HOME"}" ;;
+    *) printf '%s' "$1" ;;
+  esac
+}
+
 apply_kitty() {
-  sed -i "s|^include .*themes/.*\.conf$|include $kitty_themes/$1.conf|" "$kitty_conf"
+  sed -i "s|^include .*themes/.*\.conf$|include $(_home_rel "$kitty_themes/$1.conf" '$HOME')|" "$kitty_conf"
 }
 
 apply_tmux() {
   [ -f "$tmux_dir/colors-$1.conf" ] || return 1
-  sed -i "s|^source-file -q .*colors-.*\.conf$|source-file -q $tmux_dir/colors-$1.conf|" "$tmux_dir/tmux.conf"
+  sed -i "s|^source-file -q .*colors-.*\.conf$|source-file -q $(_home_rel "$tmux_dir/colors-$1.conf" '~')|" "$tmux_dir/tmux.conf"
 }
 
 reload() {
