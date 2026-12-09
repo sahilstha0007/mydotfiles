@@ -1,0 +1,14 @@
+#!/bin/sh
+# Run btop with the config matching the current terminal theme.
+# theme-switcher.sh records the theme in ~/.cache/terminal-theme; btop has
+# no include mechanism, so every launcher resolves through here.
+set -u
+state="${TERMINAL_THEME_STATE:-$HOME/.cache/terminal-theme}"
+theme=$(cat "$state" 2>/dev/null) || theme=apple-glass
+dir="$HOME/.config/btop"
+case "$theme" in
+  matugen) conf="$dir/btop.conf" ;;
+  *) conf="$dir/btop-$theme.conf" ;;
+esac
+[ -r "$conf" ] || conf="$dir/btop-apple-glass.conf"
+exec btop -c "$conf" "$@"

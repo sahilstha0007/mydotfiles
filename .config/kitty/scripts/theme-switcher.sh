@@ -46,5 +46,9 @@ if apply_tmux "$theme"; then
 else
   surfaces="kitty only (no tmux palette for $theme)"
 fi
+# Shared state for the other consumers: btop-themed resolves its config from
+# this, and .zshrc picks the matching lazygit theme.
+state="${TERMINAL_THEME_STATE:-$HOME/.cache/terminal-theme}"
+printf '%s\n' "$theme" > "$state" 2>/dev/null || true
 reload
-echo "theme: $theme -> $surfaces"
+echo "theme: $theme -> $surfaces (btop/lazygit follow in new shells)"
