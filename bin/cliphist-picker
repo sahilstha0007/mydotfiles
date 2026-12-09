@@ -1,0 +1,9 @@
+#!/bin/sh
+# Clipboard history picker: fzf over cliphist, decode the choice to the clipboard.
+# Bound in kitty (ctrl+shift+p>v) and tmux (Prefix+v).
+# The watcher that feeds cliphist is started from ~/.config/hypr/hyprland.conf.
+set -u
+sel=$(cliphist list | fzf --no-sort --exact -i --reverse --prompt='Clipboard ❯ ' \
+  --preview 'printf "%s\n" {} | cliphist decode | head -40')
+[ -n "${sel:-}" ] || exit 0
+printf '%s\n' "$sel" | cliphist decode | wl-copy

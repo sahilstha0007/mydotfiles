@@ -1,0 +1,15 @@
+#!/bin/sh
+# Pick a btop look. Each ~/.config/btop/btop-<theme>.conf pairs with
+# themes/<theme>.theme; matugen is the default btop.conf.
+# BTOP_PICK_DRY=1 prints the chosen config instead of launching (tests).
+set -u
+dir="$HOME/.config/btop"
+choice=$(printf '%s\n' apple-glass kanagawa nightfox matugen |
+  fzf --no-sort --exact -i --reverse --prompt='btop theme ❯ ' \
+    --preview "cat $dir/themes/{}.theme" --preview-window=down:50%) || exit 0
+case "$choice" in
+  matugen) conf="$dir/btop.conf" ;;
+  *) conf="$dir/btop-$choice.conf" ;;
+esac
+[ "${BTOP_PICK_DRY:-}" = 1 ] && { printf '%s\n' "$conf"; exit 0; }
+exec btop -c "$conf"

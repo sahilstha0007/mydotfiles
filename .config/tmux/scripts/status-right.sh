@@ -145,11 +145,15 @@ fi
 containers=""
 [ -n "$containers_raw" ] && containers="  󰡨 ${containers_raw} "
 
-# Output composite status with color styling tokens
+# Output composite status with literal colors.
+# #() job output is NOT format-expanded by tmux, so #[fg=#{@thm_*}] would render
+# as literal text. These hexes mirror colors-apple-glass.conf (mauve/yellow/
+# teal/sapphire) and must be updated with it if the palette changes.
+MAUVE="#cba6f0" YELLOW="#f2d97a" TEAL="#64d2ff" SAPPHIRE="#5eead4"
 res=""
-[ -n "$git_info" ] && res="${res}#[fg=#{@thm_mauve}]${git_info}"
-[ -n "$git_state" ] && res="${res}#[fg=#{@thm_yellow}]${git_state}"
-[ -n "$agents" ] && res="${res}#[fg=#{@thm_teal}]${agents}"
-[ -n "$containers" ] && res="${res}#[fg=#{@thm_sapphire}]${containers}"
+[ -n "$git_info" ] && res="${res}#[fg=${MAUVE}]${git_info}"
+[ -n "$git_state" ] && res="${res}#[fg=${YELLOW}]${git_state}"
+[ -n "$agents" ] && res="${res}#[fg=${TEAL}]${agents}"
+[ -n "$containers" ] && res="${res}#[fg=${SAPPHIRE}]${containers}"
 
 printf '%s' "$res"

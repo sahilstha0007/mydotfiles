@@ -49,3 +49,6 @@ node_modules/
 /backups-noctalia-*/
 /.config/noctalia/*.toml.*
 /.config/hypr-noctalia/*.conf.*
+
+# Runtime state written by lazydocker
+.config/lazydocker/**/*.lock
