@@ -660,13 +660,6 @@ return {
       end,
       desc = 'Dismiss Notifications',
     },
-    {
-      '<leader>sU',
-      function()
-        Snacks.picker.undo()
-      end,
-      desc = 'Undo History (picker)',
-    },
   },
   ---@type snacks.Config
   opts = function()

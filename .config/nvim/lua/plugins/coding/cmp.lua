@@ -38,13 +38,13 @@ return {
           selection = { preselect = true, auto_insert = false },
         },
         -- Frosted menu + docs: blink draws its own windows, so the global
-        -- 'pumblend' option doesn't apply — each window needs its own
-        -- winblend to match the floats (options.lua sets 25 globally).
-        menu = { winblend = 25 },
+        -- 'pumblend' option doesn't apply; match the float winblend set in
+        -- options.lua instead of hardcoding a second value.
+        menu = { winblend = vim.o.winblend },
         documentation = {
           auto_show = true,
           auto_show_delay_ms = 200,
-          window = { winblend = 25 },
+          window = { winblend = vim.o.winblend },
         },
       },
       -- Signature help: disabled in blink.cmp because its experimental auto-signature

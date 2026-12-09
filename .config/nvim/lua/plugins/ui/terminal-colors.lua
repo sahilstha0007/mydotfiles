@@ -793,6 +793,12 @@ local function apply()
   if not ok then
     vim.notify('terminal-colors: ' .. tostring(err), vim.log.levels.ERROR)
   end
+  -- Syntax hierarchy (demote structure, promote diagnostics/git) rides on top
+  -- of whatever palette just loaded. hierarchy.lua is a plain module with its
+  -- own ColorScheme autocmd, not a lazy spec (see the note in lazy-init.lua).
+  pcall(function()
+    require('plugins.ui.hierarchy').apply()
+  end)
   return
 end
 
@@ -1166,11 +1172,5 @@ return {
     config = function()
       setup()
     end,
-  },
-  {
-    'EdenEast/nightfox.nvim',
-    name = 'nightfox',
-    lazy = false,
-    priority = 1000,
   },
 }

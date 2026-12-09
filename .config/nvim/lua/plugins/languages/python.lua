@@ -3,15 +3,9 @@ return {
     'nvim-treesitter/nvim-treesitter',
     opts = { ensure_installed = { 'ninja', 'rst' } },
   },
-  {
-    'nvim-neotest/neotest',
-    optional = true,
-    dependencies = {
-      'nvim-neotest/neotest-python',
-    },
-    -- NOTE: no `opts.adapters` entry here — neotest-python is already wired
-    -- in plugins/test/core.lua; adding it again registered the adapter twice.
-  },
+  -- neotest-python is declared in plugins/test/core.lua, the single owner of
+  -- neotest adapters; the optional neotest spec here added nothing but a
+  -- duplicate adapter registration.
   {
     'mfussenegger/nvim-dap',
     optional = true,

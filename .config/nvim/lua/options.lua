@@ -102,6 +102,12 @@ vim.o.winborder = 'rounded'
 vim.opt.winblend = 10
 vim.opt.pumblend = 10
 
+-- Winbar: path + treesitter breadcrumb (utils/winbar.lua returns '' for
+-- floats and special buffers, so pickers and terminals keep their chrome).
+-- The module is exposed as a global because v:lua cannot call require().
+_G.Winbar = require 'utils.winbar'
+vim.o.winbar = '%{%v:lua.Winbar.render()%}'
+
 -- No "Press ENTER or type command to continue" pauses: long messages scroll
 -- through instead of blocking the editor. Full history still in :messages.
 vim.opt.more = false

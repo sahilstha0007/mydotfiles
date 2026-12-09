@@ -31,7 +31,6 @@ require('lazy').setup({
     { import = 'plugins.editor.git-conflict' },
     { import = 'plugins.editor.gitsigns' },
     { import = 'plugins.editor.grug-far' },
-    { import = 'plugins.editor.lazygit' },
     { import = 'plugins.editor.lualine' },
     { import = 'plugins.editor.mini' },
     { import = 'plugins.editor.octo' },
@@ -66,7 +65,6 @@ require('lazy').setup({
     -- a plain module that terminal-colors.lua calls at the end of each re-tint;
     -- as a second spec on the same plugin lazy rejected it ("changed dir").
     { import = 'plugins.ui.transparency' },
-    { import = 'plugins.ui.dressing' },
     { import = 'plugins.ui.img-clip' },
     { import = 'plugins.ui.render-markdown' },
     { import = 'plugins.ui.treesitter-context' },

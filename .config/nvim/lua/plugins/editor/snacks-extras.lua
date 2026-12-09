@@ -54,18 +54,20 @@ return {
 
   keys = {
     {
-      '<leader>gh',
+      -- gH, not gh: gitsigns owns the gh* hunk namespace (ghs/ghr/ghu/ghp),
+      -- and a 2-char gh mapping makes every one of those wait for timeoutlen.
+      '<leader>gH',
       function()
         Snacks.gh.pr()
       end,
       desc = 'GitHub PRs',
     },
     {
-      '<leader>gZ',
+      '<leader>gg',
       function()
         Snacks.lazygit.open()
       end,
-      desc = 'Lazygit (snacks terminal)',
+      desc = 'Lazygit',
     },
     {
       '<leader>Qi',
@@ -80,7 +82,8 @@ return {
       -- a normal-mode binding for it would never do what its description says.
       -- edge = false selects the INSIDE of the scope (`sic`), which is the
       -- useful default; pass edge = true to include the surrounding block.
-      '<leader>ss',
+      -- sv, not ss: <leader>ss is the normal-mode document-symbols picker.
+      '<leader>sv',
       function()
         Snacks.scope.textobject { edge = false }
       end,

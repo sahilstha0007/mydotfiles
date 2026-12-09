@@ -22,9 +22,6 @@ return {
         max_width = math.floor(vim.o.columns * 0.7),
         max_height = math.floor(vim.o.lines * 0.85),
         border = 'rounded',
-        win_options = {
-          winblend = 25, -- matches the frosted-glass float style
-        },
       },
     },
     keys = {

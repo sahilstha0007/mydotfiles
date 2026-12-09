@@ -3,9 +3,8 @@ return {
     'nvim-treesitter/nvim-treesitter',
     opts = { ensure_installed = { 'go', 'gomod', 'gowork', 'gosum' } },
   },
-  {
-    'fredrikaverpil/neotest-golang',
-  },
+  -- neotest-golang is declared in plugins/test/core.lua, the single owner of
+  -- neotest adapters; a second bare spec here registered it twice.
   {
     'leoluz/nvim-dap-go',
     ft = 'go',

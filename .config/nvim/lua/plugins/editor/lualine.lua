@@ -140,7 +140,7 @@ return {
           end
           return ''
         end,
-        color = { fg = '#ffb4ab', gui = 'bold' },
+        color = { fg = '#ff6b6b', gui = 'bold' },
       }
 
       ins_left {
@@ -169,7 +169,7 @@ return {
           end
           return ''
         end,
-        color = { fg = '#f9e2af' },
+        color = { fg = '#f2d97a' },
       }
 
       ins_right {
