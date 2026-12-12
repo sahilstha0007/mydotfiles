@@ -14,14 +14,6 @@ if [[ -n "$TMUX_TMPDIR" && ! -d "$TMUX_TMPDIR" ]]; then
     zf_mkdir -p "$TMUX_TMPDIR" 2>/dev/null && zf_chmod 700 "$TMUX_TMPDIR" 2>/dev/null
   }
 fi
-# Detect first available browser (fallback to xdg-open if present)
-for _browser in helium-browser brave chromium google-chrome firefox xdg-open; do
-  if (( $+commands[$_browser] )); then
-    export BROWSER="$commands[$_browser]"
-    break
-  fi
-done
-unset _browser
 
 # One-shot deferred plugin/cached-init queues (first-prompt only)
 typeset -ga _zsh_deferred_sources _zsh_deferred_caches
@@ -50,8 +42,40 @@ export BUN_INSTALL="$HOME/.bun"
 [ -d "$HOME/.local/bin" ] && path=("$HOME/.local/bin" $path)
 [ -d "$HOME/bin" ] && path=("$HOME/bin" $path)
 
+# WSL: the Windows interop dirs make every command-hash miss stat /mnt/c
+# (~100ms). Pruned by default; run a Windows exe via its full path when needed.
+# Detected via the kernel release, not WSL_DISTRO_NAME, so it also holds in
+# sandboxed environments that scrub the exported variables.
+if [[ "$( </proc/sys/kernel/osrelease)" == *microsoft* ]]; then
+  path=(${path:#/mnt/*})
+fi
+
 # Clean non-existent directories from PATH
 path=($^path(N-/))
+
+# Every PATH assignment clears zsh's command hash, and the next $commands[]
+# lookup then rescans the whole PATH (~100ms in WSL, where much of it is
+# /mnt/c). So finish ALL path mutations here, before any lookup below.
+[ -d "$HOME/.local/share/mise/shims" ] && path=("$HOME/.local/share/mise/shims" $path)
+
+# opencode
+export PATH=/home/sahil/.opencode/bin:$PATH
+
+# fnm
+FNM_PATH="/home/sahil/.local/share/fnm"
+if [ -d "$FNM_PATH" ]; then
+  export PATH="$FNM_PATH:$PATH"
+  eval "$(fnm env --shell zsh)"
+fi
+
+# Detect first available browser (fallback to xdg-open if present)
+for _browser in helium-browser brave chromium google-chrome firefox xdg-open; do
+  if (( $+commands[$_browser] )); then
+    export BROWSER="$commands[$_browser]"
+    break
+  fi
+done
+unset _browser
 
 # Completion list colors: the list-colors zstyle in the OMZ section feeds off
 # LS_COLORS, which nothing set -- the completion menu silently lost its
@@ -170,7 +194,6 @@ _zsh_cached_init zoxide "$HOME/.cache/zsh-cache/zoxide.zsh" "" zoxide init zsh
 _zsh_cached_init direnv "$HOME/.cache/zsh-cache/direnv.zsh" "" direnv hook zsh
 
 # mise: per-project tool versions (node/python/go/bun) — shims on PATH, lazy activate CLI
-[ -d "$HOME/.local/share/mise/shims" ] && path=("$HOME/.local/share/mise/shims" $path)
 if (( $+commands[mise] )); then
   mise() {
     unset -f mise
@@ -436,14 +459,4 @@ fi
 # Optional local overrides (machine-specific credentials or environment)
 if [ -f "$HOME/.zshrc.local" ]; then
   source "$HOME/.zshrc.local"
-fi
-
-# opencode
-export PATH=/home/sahil/.opencode/bin:$PATH
-
-# fnm
-FNM_PATH="/home/sahil/.local/share/fnm"
-if [ -d "$FNM_PATH" ]; then
-  export PATH="$FNM_PATH:$PATH"
-  eval "$(fnm env --shell zsh)"
 fi
