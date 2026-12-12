@@ -51,7 +51,7 @@ FILE=lua/plugins/ui/terminal-colors.lua
 stage () {
   rm -rf "$W"
   mkdir -p "$W"
-  cp -r "$SRC/." "$W/"
+  cp -R "$SRC/." "$W/"
   [[ ! -L "$W" && -d "$W" ]] || { echo "FATAL: $W is not a real copy of $SRC" >&2; exit 2; }
   [[ "$(readlink -f "$W")" == "$W" ]] || { echo "FATAL: $W resolves outside itself" >&2; exit 2; }
 }

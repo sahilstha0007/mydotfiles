@@ -15,7 +15,7 @@ run2=$(HOME="$SB_HOME" XDG_CONFIG_HOME="$SB_HOME/.config" XDG_CACHE_HOME="$SB_HO
   XDG_STATE_HOME="$SB_HOME/.local/state" XDG_DATA_HOME="$SB_HOME/.local/share" \
   bash "$SB_REPO/install.sh" 2>&1)
 
-if printf '%s\n' "$run2" | grep -qE '\[(LINK|INIT|BACKUP|WARM|UNLINK|REPLACE)\]'; then
+if grep -qE '\[(LINK|INIT|BACKUP|WARM|UNLINK|REPLACE)\]' <<< "$run2"; then
   echo "FAIL F4: second run of install.sh was not idempotent:" >&2
   printf '%s\n' "$run2" >&2
   exit 1
@@ -44,7 +44,7 @@ echo "  PASS  install.sh --doctor ignores browser runtime lock symlinks"
 # 3. Fault test: unmanaged broken symlink must warn & fail under --strict; broken repo symlink fails always
 ln -s "/nonexistent/target" "$SB_HOME/.local/bin/orphan-tool"
 doc_warn=$(HOME="$SB_HOME" bash "$SB_REPO/install.sh" --doctor 2>&1 || true)
-if ! printf '%s\n' "$doc_warn" | grep -qi 'unmanaged.*orphan-tool'; then
+if ! grep -qi 'unmanaged.*orphan-tool' <<< "$doc_warn"; then
   echo "FAIL F2: --doctor did not report unmanaged broken symlink" >&2
   exit 1
 fi

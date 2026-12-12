@@ -37,7 +37,7 @@ FAKE=${WEZTERM_FAKE_HOME:-$_TMP_BASE/opcheck_home}
 # with pwd -P; this guard refuses to continue if W is still a link.
 stage () {
   rm -rf "$W"
-  cp -r "$SRC" "$W"
+  cp -R "$SRC" "$W"
   [[ ! -L "$W" && -d "$W" ]] || { echo "FATAL: $W is not a real copy of $SRC" >&2; exit 2; }
   [[ "$(readlink -f "$W")" == "$W" ]] || { echo "FATAL: $W resolves outside itself" >&2; exit 2; }
 }

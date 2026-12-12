@@ -542,7 +542,7 @@ if [ "$RUN_ALL" -eq 1 ]; then
     out=$(cd "$DOCS_DIR" && python3 "11 - Sahil's Wiki/scripts/lint.py" 2>&1)
     n=$(printf '%s\n' "$out" | sed -n 's/^Lint found \([0-9]\+\) issue.*/\1/p')
     if [ -z "$n" ]; then
-      if printf '%s\n' "$out" | grep -qi 'clean'; then
+      if grep -qi 'clean' <<< "$out"; then
         NAMES+=("wiki: lint")
         printf '  %swiki: lint%s  %s\n' "$DIM" "$R" "clean"
       else

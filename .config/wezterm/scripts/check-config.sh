@@ -46,7 +46,7 @@ if [ -e "$marker" ]; then
   exit 1
 fi
 
-if printf '%s' "$out" | grep -qiE 'Configuration Error|ERROR'; then
+if grep -qiE 'Configuration Error|ERROR' <<< "$out"; then
   echo "wezterm config ERRORS:"
   printf '%s\n' "$out" | sed 's/^/  /'
   exit 1

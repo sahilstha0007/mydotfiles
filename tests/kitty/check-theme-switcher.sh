@@ -41,12 +41,13 @@ cmp -s "$tmp/before" "$tmp/kitty/custom.conf" || { echo "FAIL bogus theme rewrot
 
 # btop-themed: state kanagawa -> kanagawa config; unknown theme -> fallback.
 mkdir -p "$tmp/home/.config"
-cp -r "$tmp/btop" "$tmp/home/.config/btop"
+cp -R "$tmp/btop" "$tmp/home/.config/btop"
 printf 'kanagawa\n' > "$tmp/state"
-got=$(HOME="$tmp/home" TERMINAL_THEME_STATE="$tmp/state" PATH="$tmp/bin:$PATH" sh "$HOME/.local/bin/btop-themed" 2>/dev/null || true)
+btop_themed="$HOME/.local/bin/btop-themed"
+got=$(HOME="$tmp/home" TERMINAL_THEME_STATE="$tmp/state" PATH="$tmp/bin:$PATH" sh "$btop_themed" 2>/dev/null || true)
 case "$got" in *btop-kanagawa.conf) ;; *) echo "FAIL btop-themed kanagawa: $got"; exit 1 ;; esac
 printf 'does-not-exist\n' > "$tmp/state"
-got=$(HOME="$tmp/home" TERMINAL_THEME_STATE="$tmp/state" PATH="$tmp/bin:$PATH" sh "$HOME/.local/bin/btop-themed" 2>/dev/null || true)
+got=$(HOME="$tmp/home" TERMINAL_THEME_STATE="$tmp/state" PATH="$tmp/bin:$PATH" sh "$btop_themed" 2>/dev/null || true)
 case "$got" in *btop-apple-glass.conf) ;; *) echo "FAIL btop-themed fallback: $got"; exit 1 ;; esac
 
 echo "theme-switcher: all checks passed"

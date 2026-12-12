@@ -24,7 +24,7 @@ install2_out=$(sandbox_install 2>&1) || {
   exit 1
 }
 
-if printf '%s\n' "$install2_out" | grep -qE '^\[(LINK|INIT|BACKUP|WARN|ERR)\]'; then
+if grep -qE '^\[(LINK|INIT|BACKUP|WARN|ERR)\]' <<< "$install2_out"; then
   printf 'clean-clone: second install.sh run was not idempotent:\n%s\n' "$install2_out" >&2
   exit 1
 fi
