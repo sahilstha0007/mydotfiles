@@ -23,7 +23,7 @@ function M.render()
   local ok, node = pcall(vim.treesitter.get_node)
   if ok and node then
     while node and #parts < MAX_PARTS do
-      local name = node:field 'name'[1]
+      local name = node:field('name')[1]
       if name then
         local text = vim.treesitter.get_node_text(name, 0)
         if text and #text <= 40 then
