@@ -209,7 +209,9 @@ launch_target() {
             local name; name=$(basename "$selected" | tr '.:' '__')
 
             # Case-insensitive session match
-            local existing; existing=$(tmux list-sessions -F '#{session_name}' 2>/dev/null | grep -i -m 1 "^${name}$" || true)
+            local all_sessions existing
+            all_sessions=$(tmux list-sessions -F '#{session_name}' 2>/dev/null || true)
+            existing=$(grep -i -m 1 "^${name}$" <<< "$all_sessions" || true)
             [[ -n "$existing" ]] && name="$existing"
 
             # Create and seed if session does not exist
