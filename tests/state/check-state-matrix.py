@@ -238,11 +238,16 @@ def run_state_checks(state: str, st_repo: pathlib.Path, st_home: pathlib.Path, s
     heavy_specs = [
         ("nvim_keymaps", ["make", "-C", str(st_repo / ".config/nvim"), "keymaps"], st_repo, None),
         ("kitty_palette", ["bash", str(st_repo / "tests/kitty/check-colors-sanitize.sh")], st_repo / ".config/kitty", None),
-        ("kitty_parse", kitty_parse_cmd, st_repo / ".config/kitty", lambda p, ms: ((not p.stderr.strip()), p.stderr.strip() or f"{ms:.0f}ms")),
         ("wezterm_theme", ["luajit", str(st_repo / "tests/wezterm/check_theme_source.lua"), str(st_repo / ".config/wezterm")], st_repo / ".config/wezterm", None),
         ("tmux_reload", ["bash", str(st_repo / "tests/tmux/check-reload-idempotency.sh")], st_repo, None),
         ("contrast_wcag", ["python3", str(st_repo / "tests/contrast/check-contrast.py")], st_repo, None),
     ]
+    # kitty parses its own config via `kitty +runpy`; skip (visibly) where the
+    # binary is absent, e.g. WSL, so the matrix still measures the other gates.
+    if shutil.which("kitty"):
+        heavy_specs.append(("kitty_parse", kitty_parse_cmd, st_repo / ".config/kitty", lambda p, ms: ((not p.stderr.strip()), p.stderr.strip() or f"{ms:.0f}ms")))
+    else:
+        out["kitty_parse"] = (True, "SKIP: kitty not installed")
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as subpool:
         futs = {
             name: subpool.submit(run_gate, cmd, cwd, env, fn)
