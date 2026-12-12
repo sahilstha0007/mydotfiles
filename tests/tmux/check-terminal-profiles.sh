@@ -7,9 +7,13 @@ mkdir -p "$scratch_root"
 work=$(mktemp -d "$scratch_root/p.XXXXXX")
 conf="$work/tmux.conf"
 
-expected_blue=$(grep '^set -g @thm_blue ' "$conf_dir/colors-apple-glass.conf" | tail -1 | sed -E 's/.*"(#[0-9a-fA-F]{6})".*/\1/')
+# Follow the palette tmux.conf actually sources (the theme switcher rotates
+# them); don't pin one theme.
+palette=$(sed -nE 's|^source-file -q .*/(colors-[^ ]+)\.conf$|\1|p' "$conf_dir/tmux.conf" | tail -1)
+[[ -n "$palette" ]] || palette=colors-apple-glass
+expected_blue=$(grep '^set -g @thm_blue ' "$conf_dir/$palette.conf" | tail -1 | sed -E 's/.*"(#[0-9a-fA-F]{6})".*/\1/')
 [[ -n "$expected_blue" ]] || {
-  echo "FAIL: could not read @thm_blue from colors-apple-glass.conf" >&2
+  echo "FAIL: could not read @thm_blue from $palette.conf" >&2
   exit 1
 }
 
@@ -40,7 +44,7 @@ for _ in {1..30}; do
 done
 
 [[ "$wezterm_blue" == "$expected_blue" ]] || {
-  echo "FAIL: WezTerm tmux should use the shared Apple Glass palette ($expected_blue), got '$wezterm_blue'" >&2
+  echo "FAIL: WezTerm tmux should use the shared static palette ($expected_blue), got '$wezterm_blue'" >&2
   exit 1
 }
 
@@ -62,7 +66,7 @@ for _ in {1..30}; do
   sleep 0.1
 done
 [[ "$kitty_blue" == "$expected_blue" ]] || {
-  echo "FAIL: Kitty tmux should use the shared Apple Glass palette ($expected_blue), got '$kitty_blue'" >&2
+  echo "FAIL: Kitty tmux should use the shared static palette ($expected_blue), got '$kitty_blue'" >&2
   exit 1
 }
 
@@ -141,4 +145,4 @@ hit_out=$(PATH="$work/bin:$PATH" XDG_RUNTIME_DIR="$work/runtime" \
   exit 1
 }
 
-echo "PASS: both terminal profiles load the shared Apple Glass palette, split-only pane borders, and status-right cache consistency verified"
+echo "PASS: both terminal profiles load the shared static palette, split-only pane borders, and status-right cache consistency verified"

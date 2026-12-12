@@ -128,46 +128,20 @@ try:
            'detection assignments map both profile branches and both env fallbacks',
            f'detection assignments wrong: {assigns}')
 
-    # --- branch call sites: config + cache per branch ---
+    # --- single call site: one profile-independent prompt init ---
     call_re = r'_omp_init_cached\s+"([^"]+)"\s+"([^"]+)"'
     all_calls = re.findall(call_re, src)
-    expect(len(all_calls) == 3,
-           'exactly 3 _omp_init_cached call sites (kitty/wezterm/fallback)',
-           f'expected 3 _omp_init_cached call sites, found {len(all_calls)}')
-
-    branch = src[src.index('if [[ "$_is_kitty" -eq 1 ]]'):]
-    branch = branch[:branch.index('\nfi\n')]
-    kitty_at = branch.index('if [[ "$_is_kitty" -eq 1 ]]')
-    wez_at   = branch.index('elif [[ "$_is_wezterm" -eq 1 ]]')
-    else_at  = branch.index('\nelse\n', wez_at)
-    expect(kitty_at < wez_at < else_at,
-           'branch order: kitty -> wezterm -> fallback',
-           f'branch header order wrong: {kitty_at} {wez_at} {else_at}')
-
-    segs = {
-        'kitty':    branch[kitty_at:wez_at],
-        'wezterm':  branch[wez_at:else_at],
-        'fallback': branch[else_at:],
-    }
-    expected = {
-        'kitty':    ('$HOME/.config/ohmyposh/zen.toml',             '$HOME/.cache/zsh-cache/omp-apple-glass.zsh'),
-        'wezterm':  ('$HOME/.config/ohmyposh/zen.toml',             '$HOME/.cache/zsh-cache/omp-zen.zsh'),
-        'fallback': ('$HOME/.config/ohmyposh/zen.toml',             '$HOME/.cache/zsh-cache/omp-fallback.zsh'),
-    }
-    actual = {}
-    for name, seg in segs.items():
-        calls = re.findall(call_re, seg)
-        actual[name] = calls[0] if len(calls) == 1 else None
-        cfg, cache = actual[name] if actual[name] else ('<none>', '<none>')
-        exp_cfg, exp_cache = expected[name]
-        expect(actual[name] == expected[name],
-               f'{name} branch selects {pathlib.Path(exp_cfg).name} (cache {pathlib.Path(exp_cache).name})',
-               f'{name} branch wrong: got cfg={cfg} cache={cache}, want cfg={exp_cfg} cache={exp_cache}')
-
-    caches = [a[1] for a in actual.values() if a]
-    expect(len(caches) == 3 and len(set(caches)) == 3,
-           '3 distinct profile caches (no cache collision)',
-           f'cache collision or missing cache: {caches}')
+    expect(len(all_calls) == 1,
+           'exactly 1 _omp_init_cached call site (shared profile-independent cache)',
+           f'expected 1 _omp_init_cached call site, found {len(all_calls)}')
+    if all_calls:
+        cfg, cache = all_calls[0]
+        expect(cfg == '$HOME/.config/ohmyposh/zen.toml',
+               'prompt config is zen.toml',
+               f'prompt config wrong: {cfg}')
+        expect(cache == '$HOME/.cache/zsh-cache/omp-zen.zsh',
+               'shared prompt cache is omp-zen.zsh',
+               f'prompt cache wrong: {cache}')
 except Exception as e:
     bad(f'profile matrix parse failed: {e}')
     errors.append(str(e))

@@ -72,7 +72,7 @@ def scan_shell(repo_root: pathlib.Path, home: pathlib.Path) -> list[str]:
                 if re.search(rf"\b{re.escape(bad)}\b", line):
                     fails.append(f"{p.relative_to(repo_root)}:{i}: dead command reference '{bad}'")
 
-            if re.match(r"^(if|elif)\s+.*(command -v|\+\$commands\[|\[ -[dfexr] )", stripped):
+            if re.match(r"^(if|elif)\s+.*(command -v|\+commands\[|\[ -[dfexr] )", stripped):
                 in_guard = True
             elif stripped == "fi":
                 in_guard = False

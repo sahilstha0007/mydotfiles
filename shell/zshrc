@@ -394,7 +394,9 @@ alias pf='fastfetch'
 alias ff='fastfetch'
 alias v='$EDITOR'
 alias vim='$EDITOR'
-alias zed='zeditor'
+if (( $+commands[zeditor] )); then
+  alias zed='zeditor'
+fi
 
 # Eza modern file listing
 if command -v eza >/dev/null 2>&1; then

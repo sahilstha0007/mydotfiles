@@ -32,13 +32,6 @@ shell_integration = true
       cache_duration = 'none'
       style = 'folder'
 
-  [[blocks.segments]]
-    template = ' {{ .HEAD }}{{ if or .Working.Changed .Staging.Changed }}*{{ end }}{{ if gt .Ahead 0 }}↑{{ end }}{{ if gt .Behind 0 }}↓{{ end }}'
-    foreground = '#7dce8b'
-    background = 'transparent'
-    type = 'git'
-    style = 'plain'
-
 [[blocks]]
   type = 'rprompt'
   overflow = 'hidden'
