@@ -462,6 +462,7 @@ def audit_kitty(aud: Auditor) -> None:
     fk = types.ModuleType("kitty")
     ff = types.ModuleType("kitty.fast_data_types")
     ff.Screen = type("Screen", (), {})
+    ff.add_timer = lambda *a: None
     ff.get_options = lambda: types.SimpleNamespace(
         foreground=fake_opts["fg"], color2=fake_opts["c2"],
         color5=fake_opts["c5"], color6=fake_opts["c6"],

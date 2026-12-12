@@ -434,8 +434,9 @@ local progress_stale = (function()
    ---@return boolean `true` if stale
    return function(tab_index, pane_index, status, pct)
       -- shifting by 5 bits, assuming no more than 31 panes will be
-      -- spawned in a single tab
-      local entry_id = (tab_index << 5) | pane_index
+      -- spawned in a single tab. Arithmetic, not << / |, so the contrast
+      -- probe can run this file under LuaJIT (5.1) as well as wezterm's 5.4.
+      local entry_id = tab_index * 32 + pane_index
 
       if not entries[entry_id] then
          entries[entry_id] = {}
