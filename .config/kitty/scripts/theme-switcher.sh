@@ -13,7 +13,7 @@ tmux_dir="${TMUX_CONFIG_DIR:-$HOME/.config/tmux}"
 kitty_themes="$(dirname "$kitty_conf")/themes"
 
 list_themes() {
-  ls "$kitty_themes"/*.conf 2>/dev/null | sed 's|.*/||; s|\.conf$||'
+  find "$kitty_themes" -maxdepth 1 -name '*.conf' 2>/dev/null | sed 's|.*/||; s|\.conf$||' | sort
 }
 
 # Write paths back $HOME-relative (kitty) / tilde (tmux) so the dotfiles stay
@@ -27,7 +27,7 @@ _home_rel() {
 }
 
 apply_kitty() {
-  sed -i "s|^include .*themes/.*\.conf$|include $(_home_rel "$kitty_themes/$1.conf" '$HOME')|" "$kitty_conf"
+  sed -i "s|^include .*themes/.*\.conf$|include $(_home_rel "$kitty_themes/$1.conf" \$HOME)|" "$kitty_conf"
 }
 
 apply_tmux() {
