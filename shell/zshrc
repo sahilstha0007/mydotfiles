@@ -47,7 +47,24 @@ export BUN_INSTALL="$HOME/.bun"
 # Detected via the kernel release, not WSL_DISTRO_NAME, so it also holds in
 # sandboxed environments that scrub the exported variables.
 if [[ "$( </proc/sys/kernel/osrelease)" == *microsoft* ]]; then
+  typeset -ga _windows_paths=(${(M)path:#/mnt/*})
   path=(${path:#/mnt/*})
+  # The prune above means `code`, `clip.exe`, ... no longer resolve by name.
+  # Search the saved Windows dirs only when a command is actually missing.
+  command_not_found_handler() {
+    local cmd=$1 dir
+    for dir in $_windows_paths; do
+      if [[ -x "$dir/$cmd" ]]; then
+        "$dir/$cmd" "${@[2,-1]}"
+        return $?
+      elif [[ -x "$dir/$cmd.exe" ]]; then
+        "$dir/$cmd.exe" "${@[2,-1]}"
+        return $?
+      fi
+    done
+    print -u2 "zsh: command not found: $cmd"
+    return 127
+  }
 fi
 
 # Clean non-existent directories from PATH
