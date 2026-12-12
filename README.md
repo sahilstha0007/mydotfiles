@@ -75,60 +75,183 @@ Validate the whole thing with `devcheck` or `install.sh --doctor`.
 - **Universal Cross-Layer Navigation**: `Ctrl+h/j/k/l` moves seamlessly across Kitty/Tmux splits and Neovim splits, and `terminal-cheatsheet` searches the full keybind table interactively.
 
 <details>
-<summary>Complete Live Keybinding Reference (229 generated bindings: WezTerm 99, Kitty 74, Tmux 56)</summary>
+<summary>Complete Live Keybinding Reference (362 generated bindings: WezTerm 224, Kitty 79, Tmux 59)</summary>
 
 | Layer | Scope | Key | Action | Canonical ID |
 |---|---|---|---|---|
 | WezTerm | Default | `Alt + Backspace` | Delete line before cursor (Ctrl-U) | `WezTerm\|default:ALT:Backspace` |
+| WezTerm | Default | `Ctrl + Tab` | Next tab | `WezTerm\|default:CTRL:Tab` |
+| WezTerm | Default | `Shift + Ctrl + Tab` | Previous tab | `WezTerm\|default:CTRL+SHIFT:Tab` |
 | WezTerm | Default | `Alt + Enter` | Toggle pane zoom state | `WezTerm\|default:ALT:Enter` |
 | WezTerm | Default | `Alt + Ctrl + Enter` | Maximize WezTerm window | `WezTerm\|default:ALT+CTRL:Enter` |
+| WezTerm | Default | `Ctrl + !` | ActivateTab(0) | `WezTerm\|default:CTRL:!` |
+| WezTerm | Default | `Shift + Ctrl + !` | ActivateTab(0) | `WezTerm\|default:CTRL+SHIFT:!` |
+| WezTerm | Default | `Alt + Ctrl + "` | SplitVertical(SpawnCommand domain=CurrentPaneDomain) | `WezTerm\|default:ALT+CTRL:"` |
+| WezTerm | Default | `Shift + Alt + Ctrl + "` | SplitVertical(SpawnCommand domain=CurrentPaneDomain) | `WezTerm\|default:ALT+CTRL+SHIFT:"` |
+| WezTerm | Default | `Ctrl + #` | ActivateTab(2) | `WezTerm\|default:CTRL:#` |
+| WezTerm | Default | `Shift + Ctrl + #` | ActivateTab(2) | `WezTerm\|default:CTRL+SHIFT:#` |
+| WezTerm | Default | `Ctrl + $` | ActivateTab(3) | `WezTerm\|default:CTRL:$` |
+| WezTerm | Default | `Shift + Ctrl + $` | ActivateTab(3) | `WezTerm\|default:CTRL+SHIFT:$` |
+| WezTerm | Default | `Ctrl + %` | ActivateTab(4) | `WezTerm\|default:CTRL:%` |
+| WezTerm | Default | `Shift + Ctrl + %` | ActivateTab(4) | `WezTerm\|default:CTRL+SHIFT:%` |
+| WezTerm | Default | `Alt + Ctrl + %` | SplitHorizontal(SpawnCommand domain=CurrentPaneDomain) | `WezTerm\|default:ALT+CTRL:%` |
+| WezTerm | Default | `Shift + Alt + Ctrl + %` | SplitHorizontal(SpawnCommand domain=CurrentPaneDomain) | `WezTerm\|default:ALT+CTRL+SHIFT:%` |
+| WezTerm | Default | `Ctrl + &` | ActivateTab(6) | `WezTerm\|default:CTRL:&` |
+| WezTerm | Default | `Shift + Ctrl + &` | ActivateTab(6) | `WezTerm\|default:CTRL+SHIFT:&` |
+| WezTerm | Default | `Shift + Alt + Ctrl + '` | SplitVertical(SpawnCommand domain=CurrentPaneDomain) | `WezTerm\|default:ALT+CTRL+SHIFT:'` |
+| WezTerm | Default | `Ctrl + (` | ActivateTab(-1) | `WezTerm\|default:CTRL:(` |
+| WezTerm | Default | `Shift + Ctrl + (` | ActivateTab(-1) | `WezTerm\|default:CTRL+SHIFT:(` |
+| WezTerm | Default | `Ctrl + )` | Reset font size | `WezTerm\|default:CTRL:)` |
+| WezTerm | Default | `Shift + Ctrl + )` | Reset font size | `WezTerm\|default:CTRL+SHIFT:)` |
+| WezTerm | Default | `Ctrl + *` | ActivateTab(7) | `WezTerm\|default:CTRL:*` |
+| WezTerm | Default | `Shift + Ctrl + *` | ActivateTab(7) | `WezTerm\|default:CTRL+SHIFT:*` |
 | WezTerm | Default | `Alt + +` | Grow window by 50px | `WezTerm\|default:ALT:+` |
+| WezTerm | Default | `Ctrl + +` | Increase font size | `WezTerm\|default:CTRL:+` |
+| WezTerm | Default | `Shift + Ctrl + +` | Increase font size | `WezTerm\|default:CTRL+SHIFT:+` |
 | WezTerm | Default | `Alt + ,` | Previous wallpaper | `WezTerm\|default:ALT:,` |
+| WezTerm | Default | `Shift + Ctrl + ,` | Move tab left | `WezTerm\|default:CTRL+SHIFT:,` |
 | WezTerm | Default | `Alt + -` | Shrink window by 50px | `WezTerm\|default:ALT:-` |
+| WezTerm | Default | `Ctrl + -` | Decrease font size | `WezTerm\|default:CTRL:-` |
+| WezTerm | Default | `Shift + Ctrl + -` | Decrease font size | `WezTerm\|default:CTRL+SHIFT:-` |
+| WezTerm | Default | `Super + -` | Decrease font size | `WezTerm\|default:SUPER:-` |
 | WezTerm | Default | `Alt + .` | Next wallpaper | `WezTerm\|default:ALT:.` |
+| WezTerm | Default | `Shift + Ctrl + .` | Move tab right | `WezTerm\|default:CTRL+SHIFT:.` |
 | WezTerm | Default | `Alt + /` | Random wallpaper | `WezTerm\|default:ALT:/` |
 | WezTerm | Default | `Alt + Ctrl + /` | Interactive wallpaper selector | `WezTerm\|default:ALT+CTRL:/` |
 | WezTerm | Default | `Alt + 0` | Rename current tab title | `WezTerm\|default:ALT:0` |
+| WezTerm | Default | `Ctrl + 0` | Reset font size | `WezTerm\|default:CTRL:0` |
+| WezTerm | Default | `Shift + Ctrl + 0` | Reset font size | `WezTerm\|default:CTRL+SHIFT:0` |
 | WezTerm | Default | `Alt + Ctrl + 0` | Reset tab title to default | `WezTerm\|default:ALT+CTRL:0` |
+| WezTerm | Default | `Super + 0` | Reset font size | `WezTerm\|default:SUPER:0` |
+| WezTerm | Default | `Shift + Ctrl + 1` | ActivateTab(0) | `WezTerm\|default:CTRL+SHIFT:1` |
+| WezTerm | Default | `Super + 1` | ActivateTab(0) | `WezTerm\|default:SUPER:1` |
+| WezTerm | Default | `Shift + Ctrl + 2` | ActivateTab(1) | `WezTerm\|default:CTRL+SHIFT:2` |
+| WezTerm | Default | `Super + 2` | ActivateTab(1) | `WezTerm\|default:SUPER:2` |
+| WezTerm | Default | `Shift + Ctrl + 3` | ActivateTab(2) | `WezTerm\|default:CTRL+SHIFT:3` |
+| WezTerm | Default | `Super + 3` | ActivateTab(2) | `WezTerm\|default:SUPER:3` |
+| WezTerm | Default | `Shift + Ctrl + 4` | ActivateTab(3) | `WezTerm\|default:CTRL+SHIFT:4` |
+| WezTerm | Default | `Super + 4` | ActivateTab(3) | `WezTerm\|default:SUPER:4` |
+| WezTerm | Default | `Shift + Ctrl + 5` | ActivateTab(4) | `WezTerm\|default:CTRL+SHIFT:5` |
+| WezTerm | Default | `Shift + Alt + Ctrl + 5` | SplitHorizontal(SpawnCommand domain=CurrentPaneDomain) | `WezTerm\|default:ALT+CTRL+SHIFT:5` |
+| WezTerm | Default | `Super + 5` | ActivateTab(4) | `WezTerm\|default:SUPER:5` |
+| WezTerm | Default | `Shift + Ctrl + 6` | ActivateTab(5) | `WezTerm\|default:CTRL+SHIFT:6` |
+| WezTerm | Default | `Super + 6` | ActivateTab(5) | `WezTerm\|default:SUPER:6` |
+| WezTerm | Default | `Shift + Ctrl + 7` | ActivateTab(6) | `WezTerm\|default:CTRL+SHIFT:7` |
+| WezTerm | Default | `Super + 7` | ActivateTab(6) | `WezTerm\|default:SUPER:7` |
+| WezTerm | Default | `Shift + Ctrl + 8` | ActivateTab(7) | `WezTerm\|default:CTRL+SHIFT:8` |
+| WezTerm | Default | `Super + 8` | ActivateTab(7) | `WezTerm\|default:SUPER:8` |
+| WezTerm | Default | `Shift + Ctrl + 9` | ActivateTab(-1) | `WezTerm\|default:CTRL+SHIFT:9` |
 | WezTerm | Default | `Alt + Ctrl + 9` | Toggle top tab bar visibility | `WezTerm\|default:ALT+CTRL:9` |
+| WezTerm | Default | `Super + 9` | ActivateTab(-1) | `WezTerm\|default:SUPER:9` |
 | WezTerm | Default | `Alt + <` | Previous wallpaper | `WezTerm\|default:ALT:<` |
 | WezTerm | Default | `Alt + =` | Grow window by 50px | `WezTerm\|default:ALT:=` |
+| WezTerm | Default | `Ctrl + =` | Increase font size | `WezTerm\|default:CTRL:=` |
+| WezTerm | Default | `Shift + Ctrl + =` | Increase font size | `WezTerm\|default:CTRL+SHIFT:=` |
+| WezTerm | Default | `Super + =` | Increase font size | `WezTerm\|default:SUPER:=` |
 | WezTerm | Default | `Alt + >` | Next wallpaper | `WezTerm\|default:ALT:>` |
+| WezTerm | Default | `Ctrl + @` | ActivateTab(1) | `WezTerm\|default:CTRL:@` |
+| WezTerm | Default | `Shift + Ctrl + @` | ActivateTab(1) | `WezTerm\|default:CTRL+SHIFT:@` |
 | WezTerm | Default | `Ctrl + C` | Copy selection to clipboard | `WezTerm\|default:CTRL:C` |
+| WezTerm | Default | `Ctrl + F` | Search(CurrentSelectionOrEmptyString) | `WezTerm\|default:CTRL:F` |
+| WezTerm | Default | `Shift + Ctrl + F` | Search(CurrentSelectionOrEmptyString) | `WezTerm\|default:CTRL+SHIFT:F` |
+| WezTerm | Default | `Ctrl + K` | ClearScrollback(ScrollbackOnly) | `WezTerm\|default:CTRL:K` |
+| WezTerm | Default | `Shift + Ctrl + K` | ClearScrollback(ScrollbackOnly) | `WezTerm\|default:CTRL+SHIFT:K` |
+| WezTerm | Default | `Ctrl + L` | Open WezTerm debug overlay | `WezTerm\|default:CTRL:L` |
+| WezTerm | Default | `Shift + Ctrl + L` | Open WezTerm debug overlay | `WezTerm\|default:CTRL+SHIFT:L` |
+| WezTerm | Default | `Ctrl + M` | Hide | `WezTerm\|default:CTRL:M` |
+| WezTerm | Default | `Shift + Ctrl + M` | Hide | `WezTerm\|default:CTRL+SHIFT:M` |
+| WezTerm | Default | `Ctrl + N` | Spawn new WezTerm window | `WezTerm\|default:CTRL:N` |
+| WezTerm | Default | `Shift + Ctrl + N` | Spawn new WezTerm window | `WezTerm\|default:CTRL+SHIFT:N` |
+| WezTerm | Default | `Ctrl + P` | Open command palette | `WezTerm\|default:CTRL:P` |
+| WezTerm | Default | `Shift + Ctrl + P` | Open command palette | `WezTerm\|default:CTRL+SHIFT:P` |
 | WezTerm | Default | `Alt + Ctrl + Q` | Quit WezTerm | `WezTerm\|default:ALT+CTRL:Q` |
+| WezTerm | Default | `Ctrl + R` | ReloadConfiguration | `WezTerm\|default:CTRL:R` |
+| WezTerm | Default | `Shift + Ctrl + R` | ReloadConfiguration | `WezTerm\|default:CTRL+SHIFT:R` |
 | WezTerm | Default | `Alt + Ctrl + S` | Rename current workspace | `WezTerm\|default:ALT+CTRL:S` |
 | WezTerm | Default | `Ctrl + T` | Create new tab (default domain) | `WezTerm\|default:CTRL:T` |
 | WezTerm | Default | `Alt + U` | Increase backdrop frost wash | `WezTerm\|default:ALT:U` |
+| WezTerm | Default | `Ctrl + U` | Unicode / Nerd Font / emoji symbol picker | `WezTerm\|default:CTRL:U` |
+| WezTerm | Default | `Shift + Ctrl + U` | Unicode / Nerd Font / emoji symbol picker | `WezTerm\|default:CTRL+SHIFT:U` |
 | WezTerm | Default | `Ctrl + V` | Paste from clipboard | `WezTerm\|default:CTRL:V` |
+| WezTerm | Default | `Ctrl + W` | CloseCurrentTab { confirm: true } | `WezTerm\|default:CTRL:W` |
+| WezTerm | Default | `Shift + Ctrl + W` | CloseCurrentTab { confirm: true } | `WezTerm\|default:CTRL+SHIFT:W` |
+| WezTerm | Default | `Ctrl + X` | Enter copy mode | `WezTerm\|default:CTRL:X` |
+| WezTerm | Default | `Shift + Ctrl + X` | Enter copy mode | `WezTerm\|default:CTRL+SHIFT:X` |
 | WezTerm | Default | `Alt + Y` | Increase window opacity | `WezTerm\|default:ALT:Y` |
+| WezTerm | Default | `Ctrl + Z` | Toggle pane zoom state | `WezTerm\|default:CTRL:Z` |
+| WezTerm | Default | `Shift + Ctrl + Z` | Toggle pane zoom state | `WezTerm\|default:CTRL+SHIFT:Z` |
 | WezTerm | Default | `Alt + [` | Previous tab | `WezTerm\|default:ALT:[` |
 | WezTerm | Default | `Shift + Ctrl + [` | Previous tab | `WezTerm\|default:CTRL+SHIFT:[` |
 | WezTerm | Default | `Alt + Ctrl + [` | Move tab left | `WezTerm\|default:ALT+CTRL:[` |
+| WezTerm | Default | `Shift + Super + [` | Previous tab | `WezTerm\|default:SHIFT+SUPER:[` |
 | WezTerm | Default | `Alt + ]` | Next tab | `WezTerm\|default:ALT:]` |
 | WezTerm | Default | `Shift + Ctrl + ]` | Next tab | `WezTerm\|default:CTRL+SHIFT:]` |
 | WezTerm | Default | `Alt + Ctrl + ]` | Move tab right | `WezTerm\|default:ALT+CTRL:]` |
+| WezTerm | Default | `Shift + Super + ]` | Next tab | `WezTerm\|default:SHIFT+SUPER:]` |
+| WezTerm | Default | `Ctrl + ^` | ActivateTab(5) | `WezTerm\|default:CTRL:^` |
+| WezTerm | Default | `Shift + Ctrl + ^` | ActivateTab(5) | `WezTerm\|default:CTRL+SHIFT:^` |
 | WezTerm | Default | `Alt + _` | Shrink window by 50px | `WezTerm\|default:ALT:_` |
+| WezTerm | Default | `Ctrl + _` | Decrease font size | `WezTerm\|default:CTRL:_` |
+| WezTerm | Default | `Shift + Ctrl + _` | Decrease font size | `WezTerm\|default:CTRL+SHIFT:_` |
 | WezTerm | Default | `Alt + b` | Toggle backdrop focus mode | `WezTerm\|default:ALT:b` |
+| WezTerm | Default | `Super + c` | Copy selection to clipboard | `WezTerm\|default:SUPER:c` |
 | WezTerm | Default | `Alt + f` | Search scrollback (case-insensitive) | `WezTerm\|default:ALT:f` |
+| WezTerm | Default | `Shift + Ctrl + f` | Search(CurrentSelectionOrEmptyString) | `WezTerm\|default:CTRL+SHIFT:f` |
+| WezTerm | Default | `Super + f` | Search(CurrentSelectionOrEmptyString) | `WezTerm\|default:SUPER:f` |
 | WezTerm | Default | `Leader > f` | Enter font resize key table (1s timeout) | `WezTerm\|default:LEADER:f` |
+| WezTerm | Default | `Shift + Ctrl + k` | ClearScrollback(ScrollbackOnly) | `WezTerm\|default:CTRL+SHIFT:k` |
+| WezTerm | Default | `Super + k` | ClearScrollback(ScrollbackOnly) | `WezTerm\|default:SUPER:k` |
+| WezTerm | Default | `Shift + Ctrl + l` | Open WezTerm debug overlay | `WezTerm\|default:CTRL+SHIFT:l` |
+| WezTerm | Default | `Shift + Ctrl + m` | Hide | `WezTerm\|default:CTRL+SHIFT:m` |
+| WezTerm | Default | `Super + m` | Hide | `WezTerm\|default:SUPER:m` |
 | WezTerm | Default | `Alt + n` | Spawn new WezTerm window | `WezTerm\|default:ALT:n` |
+| WezTerm | Default | `Shift + Ctrl + n` | Spawn new WezTerm window | `WezTerm\|default:CTRL+SHIFT:n` |
+| WezTerm | Default | `Super + n` | Spawn new WezTerm window | `WezTerm\|default:SUPER:n` |
 | WezTerm | Default | `Alt + o` | Open backdrop control panel key table | `WezTerm\|default:ALT:o` |
 | WezTerm | Default | `Alt + p` | Open wallpaper picker key table | `WezTerm\|default:ALT:p` |
+| WezTerm | Default | `Shift + Ctrl + p` | Open command palette | `WezTerm\|default:CTRL+SHIFT:p` |
 | WezTerm | Default | `Alt + Ctrl + p` | Swap active pane interactively (PaneSelect) | `WezTerm\|default:ALT+CTRL:p` |
 | WezTerm | Default | `Leader > p` | Enter pane resize key table (1s timeout) | `WezTerm\|default:LEADER:p` |
+| WezTerm | Default | `Shift + Ctrl + r` | ReloadConfiguration | `WezTerm\|default:CTRL+SHIFT:r` |
 | WezTerm | Default | `Alt + Ctrl + r` | Run Project Task dispatcher in new tab | `WezTerm\|default:ALT+CTRL:r` |
+| WezTerm | Default | `Super + r` | ReloadConfiguration | `WezTerm\|default:SUPER:r` |
 | WezTerm | Default | `Alt + s` | Interactive workspace switcher | `WezTerm\|default:ALT:s` |
 | WezTerm | Default | `Alt + Ctrl + s` | Open Project Hub in new tmux tab | `WezTerm\|default:ALT+CTRL:s` |
 | WezTerm | Default | `Alt + t` | Create new tab (default domain) | `WezTerm\|default:ALT:t` |
+| WezTerm | Default | `Super + t` | SpawnTab(CurrentPaneDomain) | `WezTerm\|default:SUPER:t` |
 | WezTerm | Default | `Alt + u` | Decrease backdrop frost wash | `WezTerm\|default:ALT:u` |
+| WezTerm | Default | `Shift + Ctrl + u` | Unicode / Nerd Font / emoji symbol picker | `WezTerm\|default:CTRL+SHIFT:u` |
 | WezTerm | Default | `Alt + Ctrl + u` | QuickSelect URL and open in browser | `WezTerm\|default:ALT+CTRL:u` |
+| WezTerm | Default | `Super + v` | Paste from clipboard | `WezTerm\|default:SUPER:v` |
+| WezTerm | Default | `Shift + Ctrl + w` | CloseCurrentTab { confirm: true } | `WezTerm\|default:CTRL+SHIFT:w` |
 | WezTerm | Default | `Alt + Ctrl + w` | Close current tab | `WezTerm\|default:ALT+CTRL:w` |
+| WezTerm | Default | `Super + w` | CloseCurrentTab { confirm: true } | `WezTerm\|default:SUPER:w` |
 | WezTerm | Default | `Leader > w` | Enter workspaces key table | `WezTerm\|default:LEADER:w` |
+| WezTerm | Default | `Shift + Ctrl + x` | Enter copy mode | `WezTerm\|default:CTRL+SHIFT:x` |
 | WezTerm | Default | `Alt + Ctrl + x` | Close current pane (confirm) | `WezTerm\|default:ALT+CTRL:x` |
 | WezTerm | Default | `Alt + y` | Decrease window opacity | `WezTerm\|default:ALT:y` |
+| WezTerm | Default | `Shift + Ctrl + z` | Toggle pane zoom state | `WezTerm\|default:CTRL+SHIFT:z` |
+| WezTerm | Default | `Super + {` | Previous tab | `WezTerm\|default:SUPER:{` |
+| WezTerm | Default | `Shift + Super + {` | Previous tab | `WezTerm\|default:SHIFT+SUPER:{` |
+| WezTerm | Default | `Super + }` | Next tab | `WezTerm\|default:SUPER:}` |
+| WezTerm | Default | `Shift + Super + }` | Next tab | `WezTerm\|default:SHIFT+SUPER:}` |
 | WezTerm | Default | `Shift + Ctrl + Space` | QuickSelect (URLs, hashes, paths) | `WezTerm\|default:CTRL+SHIFT:Space` |
 | WezTerm | Default | `Shift + PageUp` | Jump to previous prompt | `WezTerm\|default:SHIFT:PageUp` |
+| WezTerm | Default | `Ctrl + PageUp` | Previous tab | `WezTerm\|default:CTRL:PageUp` |
+| WezTerm | Default | `Shift + Ctrl + PageUp` | Move tab left | `WezTerm\|default:CTRL+SHIFT:PageUp` |
 | WezTerm | Default | `Shift + PageDown` | Jump to next prompt | `WezTerm\|default:SHIFT:PageDown` |
+| WezTerm | Default | `Ctrl + PageDown` | Next tab | `WezTerm\|default:CTRL:PageDown` |
+| WezTerm | Default | `Shift + Ctrl + PageDown` | Move tab right | `WezTerm\|default:CTRL+SHIFT:PageDown` |
+| WezTerm | Default | `Shift + Ctrl + LeftArrow` | ActivatePaneDirection(Left) | `WezTerm\|default:CTRL+SHIFT:LeftArrow` |
+| WezTerm | Default | `Shift + Alt + Ctrl + LeftArrow` | Resize pane (Left, 1) | `WezTerm\|default:ALT+CTRL+SHIFT:LeftArrow` |
+| WezTerm | Default | `Shift + Ctrl + RightArrow` | ActivatePaneDirection(Right) | `WezTerm\|default:CTRL+SHIFT:RightArrow` |
+| WezTerm | Default | `Shift + Alt + Ctrl + RightArrow` | Resize pane (Right, 1) | `WezTerm\|default:ALT+CTRL+SHIFT:RightArrow` |
+| WezTerm | Default | `Shift + Ctrl + UpArrow` | ActivatePaneDirection(Up) | `WezTerm\|default:CTRL+SHIFT:UpArrow` |
+| WezTerm | Default | `Shift + Alt + Ctrl + UpArrow` | Resize pane (Up, 1) | `WezTerm\|default:ALT+CTRL+SHIFT:UpArrow` |
+| WezTerm | Default | `Shift + Ctrl + DownArrow` | ActivatePaneDirection(Down) | `WezTerm\|default:CTRL+SHIFT:DownArrow` |
+| WezTerm | Default | `Shift + Alt + Ctrl + DownArrow` | Resize pane (Down, 1) | `WezTerm\|default:ALT+CTRL+SHIFT:DownArrow` |
+| WezTerm | Default | `Shift + Insert` | PasteFrom(PrimarySelection) | `WezTerm\|default:SHIFT:Insert` |
+| WezTerm | Default | `Ctrl + Insert` | CopyTo(PrimarySelection) | `WezTerm\|default:CTRL:Insert` |
 | WezTerm | Default | `F1` | Enter copy mode | `WezTerm\|default::F1` |
 | WezTerm | Default | `F2` | Open command palette | `WezTerm\|default::F2` |
 | WezTerm | Default | `F3` | Open launcher menu | `WezTerm\|default::F3` |
@@ -137,6 +260,8 @@ Validate the whole thing with `devcheck` or `install.sh --doctor`.
 | WezTerm | Default | `F6` | Unicode / Nerd Font / emoji symbol picker | `WezTerm\|default::F6` |
 | WezTerm | Default | `F11` | Toggle fullscreen | `WezTerm\|default::F11` |
 | WezTerm | Default | `F12` | Open WezTerm debug overlay | `WezTerm\|default::F12` |
+| WezTerm | Default | `Copy` | Copy selection to clipboard | `WezTerm\|default::Copy` |
+| WezTerm | Default | `Paste` | Paste from clipboard | `WezTerm\|default::Paste` |
 | WezTerm | Table:backdrops_panel | `[backdrops_panel] Escape` | Close backdrop control panel | `WezTerm\|backdrops_panel::Escape` |
 | WezTerm | Table:backdrops_panel | `[backdrops_panel] h` | Decrease window opacity | `WezTerm\|backdrops_panel::h` |
 | WezTerm | Table:backdrops_panel | `[backdrops_panel] j` | Decrease frost wash | `WezTerm\|backdrops_panel::j` |
@@ -200,7 +325,7 @@ Validate the whole thing with `devcheck` or `install.sh --doctor`.
 | Kitty | Keys | `ctrl+shift+alt+k` | resize_window taller 3 | `Kitty\|ctrl+shift+alt+k` |
 | Kitty | Keys | `ctrl+shift+alt+j` | resize_window shorter 3 | `Kitty\|ctrl+shift+alt+j` |
 | Kitty | Keys | `ctrl+shift+alt+r` | resize_window reset | `Kitty\|ctrl+shift+alt+r` |
-| Kitty | Keys | `ctrl+shift+t` | launch --type=tab --cwd=current | `Kitty\|ctrl+shift+t` |
+| Kitty | Keys | `ctrl+shift+t` | launch --type=tab --cwd=~ | `Kitty\|ctrl+shift+t` |
 | Kitty | Keys | `ctrl+shift+w` | close_tab | `Kitty\|ctrl+shift+w` |
 | Kitty | Keys | `ctrl+shift+q` | close_window | `Kitty\|ctrl+shift+q` |
 | Kitty | Keys | `ctrl+shift+f11` | toggle_fullscreen | `Kitty\|ctrl+shift+f11` |
@@ -229,6 +354,10 @@ Validate the whole thing with `devcheck` or `install.sh --doctor`.
 | Kitty | Leader > | `ctrl+shift+p>y` | launch --type=overlay --cwd=current yazi | `Kitty\|ctrl+shift+p>y` |
 | Kitty | Keys | `ctrl+shift+m` | launch --type=overlay btop -c ~/.config/btop/btop-apple-glass.conf | `Kitty\|ctrl+shift+m` |
 | Kitty | Leader > | `ctrl+shift+p>m` | launch --type=overlay btop -c ~/.config/btop/btop-apple-glass.conf | `Kitty\|ctrl+shift+p>m` |
+| Kitty | Leader > | `ctrl+shift+p>a` | launch --type=overlay cava | `Kitty\|ctrl+shift+p>a` |
+| Kitty | Leader > | `ctrl+shift+p>v` | launch --type=overlay ~/.local/bin/cliphist-picker | `Kitty\|ctrl+shift+p>v` |
+| Kitty | Leader > | `ctrl+shift+p>b` | launch --type=overlay ~/.local/bin/btop-pick | `Kitty\|ctrl+shift+p>b` |
+| Kitty | Leader > | `ctrl+shift+p>s` | launch --type=overlay theme-switcher.sh | `Kitty\|ctrl+shift+p>s` |
 | Kitty | Leader > | `ctrl+shift+p>k` | launch --type=overlay --cwd=current zsh -c 'git difftool --tool=kitty --no-prompt \|\| { echo "No git diff to display"; sleep 1; }' | `Kitty\|ctrl+shift+p>k` |
 | Kitty | Keys | `ctrl+shift+u` | kitten unicode_input | `Kitty\|ctrl+shift+u` |
 | Kitty | Keys | `ctrl+shift+space` | kitten hints --type word --program @ | `Kitty\|ctrl+shift+space` |
@@ -244,6 +373,7 @@ Validate the whole thing with `devcheck` or `install.sh --doctor`.
 | Kitty | Leader > | `ctrl+shift+p>i` | kitten hints --type ip --program - | `Kitty\|ctrl+shift+p>i` |
 | Kitty | Keys | `ctrl+shift+o` | launch --type=overlay project-hub.sh | `Kitty\|ctrl+shift+o` |
 | Kitty | Leader > | `ctrl+shift+p>p` | launch --type=overlay project-hub.sh | `Kitty\|ctrl+shift+p>p` |
+| Kitty | Leader > | `ctrl+shift+p>q` | kitten quick-access-terminal | `Kitty\|ctrl+shift+p>q` |
 | Kitty | Leader > | `ctrl+shift+a>m` | set_background_opacity +0.05 | `Kitty\|ctrl+shift+a>m` |
 | Kitty | Leader > | `ctrl+shift+a>l` | set_background_opacity -0.05 | `Kitty\|ctrl+shift+a>l` |
 | Kitty | Leader > | `ctrl+shift+a>d` | set_background_opacity default | `Kitty\|ctrl+shift+a>d` |
@@ -277,8 +407,11 @@ Validate the whole thing with `devcheck` or `install.sh --doctor`.
 | Tmux | Prefix | `Prefix + e` | display-popup -E -S "fg=#{@thm_blue}" -b rounded -d "#{pane_current_path}" -h "65%" -s bg=default -w "85%" "/home/sahil/.config/tmux/scripts/error-jump.sh '#{pane_id}'" | `Tmux\|prefix:e` |
 | Tmux | Prefix | `Prefix + P` | display-popup -E -S "fg=#{@thm_blue}" -b rounded -d "#{pane_current_path}" -h "40%" -s bg=default -w "60%" "/home/sahil/.config/tmux/project-task.sh '#{pane_current_path}'" | `Tmux\|prefix:P` |
 | Tmux | Prefix | `Prefix + ;` | display-popup -E -S "fg=#{@thm_blue}" -b rounded -d "#{pane_current_path}" -h "40%" -s bg=default -w "60%" "/home/sahil/.config/tmux/project-task.sh '#{pane_current_path}'" | `Tmux\|prefix:;` |
-| Tmux | Prefix | `Prefix + T` | display-popup -E -S "fg=#{@thm_blue}" -b rounded -h "90%" -s bg=default -w "90%" "if [ \"\$TERMINAL_STACK_PROFILE\" = \"kitty\" ]; then exec btop -c \"\$HOME/.config/btop/btop-apple-glass.conf\"; else exec btop; fi" | `Tmux\|prefix:T` |
+| Tmux | Prefix | `Prefix + T` | display-popup -E -S "fg=#{@thm_blue}" -b rounded -h "90%" -s bg=default -w "90%" btop-themed | `Tmux\|prefix:T` |
 | Tmux | Prefix | `Prefix + V` | display-popup -E -S "fg=#{@thm_blue}" -b rounded -h "90%" -s bg=default -w "90%" nvtop | `Tmux\|prefix:V` |
+| Tmux | Prefix | `Prefix + m` | display-popup -E -S "fg=#{@thm_blue}" -T "  cava " -b rounded -h "40%" -s bg=default -w "90%" cava | `Tmux\|prefix:m` |
+| Tmux | Prefix | `Prefix + v` | display-popup -E -S "fg=#{@thm_blue}" -T "  Clipboard " -b rounded -h "70%" -s bg=default -w "80%" /home/sahil/.local/bin/cliphist-picker | `Tmux\|prefix:v` |
+| Tmux | Prefix | `Prefix + t` | display-popup -E -S "fg=#{@thm_blue}" -T "  btop theme " -b rounded -h "90%" -s bg=default -w "90%" /home/sahil/.local/bin/btop-pick | `Tmux\|prefix:t` |
 | Tmux | Prefix | `Prefix + D` | detach-client | `Tmux\|prefix:D` |
 | Tmux | Prefix | `Prefix + s` | choose-tree -Zs | `Tmux\|prefix:s` |
 | Tmux | Prefix | `Prefix + Tab` | switch-client -l | `Tmux\|prefix:Tab` |
