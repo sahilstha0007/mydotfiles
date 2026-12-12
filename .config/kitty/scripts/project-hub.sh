@@ -225,8 +225,13 @@ launch_target() {
                     esac
                     sleep 0.05
                 done
+                tmux rename-window -t "$name:1" nvim
                 tmux send-keys -t "$name" \
                     "nvim -c \"lua pcall(function() require('mini.sessions').read('$name') end)\"" C-m
+                # Three-window layout: nvim / cmd / dev, all rooted at the project
+                tmux new-window -t "$name" -n cmd -c "$selected"
+                tmux new-window -t "$name" -n dev -c "$selected"
+                tmux select-window -t "$name:1"
             else
                 tmux set-option -t "$name" @project_root "$selected"
             fi

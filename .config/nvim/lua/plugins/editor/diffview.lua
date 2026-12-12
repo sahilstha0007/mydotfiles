@@ -9,8 +9,9 @@ return {
     },
     keys = {
       { '<leader>gD', '<cmd>DiffviewOpen<CR>', desc = 'Diffview: open diff' },
+      -- gF, not gH: <leader>gH is the GitHub PR picker (snacks-extras.lua).
       {
-        '<leader>gH',
+        '<leader>gF',
         '<cmd>DiffviewFileHistory<CR>',
         desc = 'Diffview: file history',
       },

@@ -35,3 +35,4 @@ fi
 
 # Keep Neovim log files out of working directories (e.g. .config/wezterm/nvim.log).
 export NVIM_LOG_FILE="${XDG_STATE_HOME:-$HOME/.local/state}/nvim/nvim.log"
+. "$HOME/.cargo/env"

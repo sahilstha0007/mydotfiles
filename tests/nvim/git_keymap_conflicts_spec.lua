@@ -126,7 +126,7 @@ end
 -- --- source 2: gitsigns' on_attach buffer maps -------------------------------
 -- Invisible to the walk above: they live in a function body, not a `keys` table.
 -- Stub the two modules gitsigns' opts touches, run the real opts, and read back
--- what actually landed on a scratch buffer. Same contract the ui_owner_spec uses
+-- what actually landed on a scratch buffer. Same contract as the other specs
 -- -- load the real spec file, not a reimplementation of it.
 do
   package.loaded['gitsigns'] = setmetatable({}, {

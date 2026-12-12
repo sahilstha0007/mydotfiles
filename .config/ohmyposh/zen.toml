@@ -1,7 +1,7 @@
 # Zen prompt — oh-my-posh (committed static palette)
 # Edit this file directly; there is no generator or template. The hexes mirror
 # the Apple Dark Glass palette used by wezterm/tmux/nvim.
-console_title_template = '{{ .Shell }} in {{ .Folder }}'
+console_title_template = 'Debian'
 version = 3
 final_space = true
 shell_integration = true
